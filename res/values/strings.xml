@@ -163,6 +163,10 @@
 
     <!-- MD3 Game / Resolution section -->
     <string name="md3_section_game">Game</string>
+    <string name="md3_render_backend">Rendering backend</string>
+    <string name="md3_render_backend_desc">Changes apply the next time you launch the game.</string>
+    <string name="md3_render_backend_dxvk">DXVK (Vulkan, experimental)</string>
+    <string name="md3_render_backend_togles" translatable="false">TOGLES (OpenGL ES)</string>
     <string name="md3_resolution">Resolution</string>
     <string name="md3_resolution_desc">Game screen resolution. Appends \'-w &lt;width&gt; -h &lt;height&gt;\' to the launch command line. \"Default\" passes no resolution so the in-game setting is kept; \"Use device native\" passes the physical display resolution.</string>
     <string name="md3_res_mode_default">Default (use in-game setting)</string>

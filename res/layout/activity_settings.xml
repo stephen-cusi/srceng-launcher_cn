@@ -232,6 +232,48 @@
             android:layout_marginBottom="8dp"
             android:tag="primary"/>
 
+        <LinearLayout
+            android:id="@+id/md3_render_backend_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:tag="card">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/md3_render_backend"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:tag="subtitle"
+                android:text="@string/md3_render_backend_desc"
+                android:textSize="12sp"/>
+            <RadioGroup
+                android:id="@+id/md3_render_backend_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical">
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/md3_render_backend_togles"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/md3_render_backend_togles"/>
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/md3_render_backend_dxvk"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/md3_render_backend_dxvk"/>
+            </RadioGroup>
+        </LinearLayout>
+
         <!-- Resolution mode card -->
         <LinearLayout
             android:id="@+id/md3_res_section"

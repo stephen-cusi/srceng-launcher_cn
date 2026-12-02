@@ -6,6 +6,10 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.util.Log
 import java.io.File
+import java.io.IOException
+import java.nio.file.FileAlreadyExistsException
+import java.nio.file.Files
+import java.nio.file.StandardOpenOption
 import java.util.Locale
 import me.nillerusr.ExtractAssets
 import me.nillerusr.LauncherActivity
@@ -18,6 +22,22 @@ class ValveActivity2 {
 
         const val PREF_SKIP_INTRO = "skip_intro_video"
         const val PREF_NO_BACKGROUND_LEVEL = "no_background_level"
+        const val PREF_RENDER_BACKEND = "render_backend"
+        const val RENDER_BACKEND_TOGLES = "togles"
+        const val RENDER_BACKEND_DXVK = "dxvk"
+
+        fun hasDxvkLibraries(context: Context): Boolean {
+            val libraryDirectory = File(context.applicationInfo.nativeLibraryDir)
+            return File(libraryDirectory, "libshaderapidx9_vk.so").isFile &&
+                File(libraryDirectory, "libdxvk_d3d9.so").isFile
+        }
+
+        fun getRenderBackend(preferences: SharedPreferences): String =
+            if (preferences.getString(PREF_RENDER_BACKEND, null) == RENDER_BACKEND_DXVK) {
+                RENDER_BACKEND_DXVK
+            } else {
+                RENDER_BACKEND_TOGLES
+            }
 
         @JvmStatic
         external fun setArgs(args: String)
@@ -75,6 +95,30 @@ class ValveActivity2 {
             val gameinfo = findGameinfo(gamePath)
             if (gameinfo == 0 || !isModGameinfoExists("$gamePath/$gameDirectory")) return 0
             return if (gameinfo == -1) -1 else 1
+        }
+
+        private fun configureDxvk(context: Context, gamePath: String) {
+            val selectedRoot = File(gamePath)
+            val resourceRoot = try {
+                selectedRoot.canonicalFile
+            } catch (error: IOException) {
+                Log.w("SRCAPK", "Could not resolve game root ${selectedRoot.path}", error)
+                selectedRoot.absoluteFile
+            }
+            val config = File(resourceRoot, "dxvk.conf")
+            if (!config.exists()) {
+                try {
+                    val defaults = context.assets.open(config.name).use { it.readBytes() }
+                    Files.write(config.toPath(), defaults, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)
+                } catch (_: FileAlreadyExistsException) {
+                    // Another launch created the config after the existence check.
+                } catch (error: IOException) {
+                    Log.w("SRCAPK", "Could not create DXVK settings at ${config.path}", error)
+                }
+            } else if (!config.isFile || !config.canRead()) {
+                Log.w("SRCAPK", "DXVK settings are not readable at ${config.path}")
+            }
+            setenv("DXVK_CONFIG_FILE", config.path, 1)
         }
 
         @JvmStatic
@@ -138,11 +182,14 @@ class ValveActivity2 {
             setenv("LANG", Md3Theme.getRealSystemLocale().toString(), 1)
             setenv("APP_DATA_PATH", applicationInfo.dataDir, 1)
             setenv("APP_LIB_PATH", applicationInfo.nativeLibraryDir, 1)
+            val renderBackend = if (hasDxvkLibraries(context)) getRenderBackend(preferences) else RENDER_BACKEND_TOGLES
+            setenv("SRCENG_RENDER_BACKEND", renderBackend, 1)
             setenv(
                 "VALVE_GAME_PATH",
                 if (preferences.getBoolean("rodir", false)) LauncherActivity.getAndroidDataDir() else gamePath,
                 1
             )
+            if (renderBackend == RENDER_BACKEND_DXVK) configureDxvk(context, gamePath)
 
             Log.v("SRCAPK", "argv=$arguments")
             setArgs(arguments)

@@ -21,6 +21,7 @@ import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
+import com.valvesoftware.ValveActivity2
 import com.valvesoftware.source.R
 import java.io.File
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -98,6 +99,7 @@ open class SettingsActivity : Activity() {
         buildSeedColors()
         buildUiLangSpinner()
         buildGameLangSpinner()
+        bindRenderBackend()
         buildResolutionPresetSpinner()
         buildUpdateChannelSpinner()
         bindListeners()
@@ -330,6 +332,27 @@ open class SettingsActivity : Activity() {
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show().also { Md3Theme.applyDialog(it) }
+        }
+    }
+
+    private fun bindRenderBackend() {
+        if (!ValveActivity2.hasDxvkLibraries(this)) {
+            optFind<View>(R.id.md3_render_backend_card)?.visibility = View.GONE
+            return
+        }
+        val group = optFind<RadioGroup>(R.id.md3_render_backend_group) ?: return
+        val preferences = getSharedPreferences("mod", 0)
+        group.check(
+            if (ValveActivity2.getRenderBackend(preferences) == ValveActivity2.RENDER_BACKEND_DXVK)
+                R.id.md3_render_backend_dxvk else R.id.md3_render_backend_togles
+        )
+        group.setOnCheckedChangeListener { _, checkedId ->
+            val backend = when (checkedId) {
+                R.id.md3_render_backend_togles -> ValveActivity2.RENDER_BACKEND_TOGLES
+                R.id.md3_render_backend_dxvk -> ValveActivity2.RENDER_BACKEND_DXVK
+                else -> return@setOnCheckedChangeListener
+            }
+            preferences.edit().putString(ValveActivity2.PREF_RENDER_BACKEND, backend).apply()
         }
     }
 

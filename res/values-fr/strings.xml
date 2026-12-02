@@ -157,6 +157,9 @@
 
     <!-- MD3 Game / Resolution section -->
     <string name="md3_section_game">Jeu</string>
+    <string name="md3_render_backend">Moteur de rendu</string>
+    <string name="md3_render_backend_desc">Les changements prennent effet au prochain lancement du jeu.</string>
+    <string name="md3_render_backend_dxvk">DXVK (Vulkan, expérimental)</string>
     <string name="md3_resolution">Résolution</string>
     <string name="md3_resolution_desc">Résolution d\'écran du jeu. Ajoute \'-w &lt;largeur&gt; -h &lt;hauteur&gt;\' à la ligne de commande. « Par défaut » ne transmet aucune résolution et conserve le réglage du jeu ; « Utiliser la résolution native de l’appareil » transmet la résolution physique de l’écran.</string>
     <string name="md3_res_mode_default">Par défaut (utiliser le réglage du jeu)</string>
