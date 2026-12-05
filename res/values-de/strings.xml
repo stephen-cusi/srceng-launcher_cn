@@ -160,6 +160,17 @@
     <string name="md3_render_backend">Render-Backend</string>
     <string name="md3_render_backend_desc">Änderungen werden beim nächsten Spielstart wirksam.</string>
     <string name="md3_render_backend_dxvk">DXVK (Vulkan, experimentell)</string>
+    <string name="dxvk_environment">DXVK-Umgebungsvariablen</string>
+    <string name="dxvk_environment_help">Gib pro Zeile ein Paar DXVK_NAME=Wert ein. Ohne Einträge gelten die DXVK-Standardwerte.</string>
+    <string name="dxvk_environment_input">Variablen überschreiben</string>
+    <string name="dxvk_environment_invalid_line">Überprüfe den Variablennamen und den Wert in Zeile %1$d. Jede Variable darf nur einmal vorkommen.</string>
+    <string name="dxvk_environment_limit">Maximal 32 Variablen und insgesamt 8.192 Zeichen eingeben.</string>
+    <string name="dxvk_environment_clear">Leeren</string>
+    <string name="dxvk_use_config">dxvk.conf verwenden</string>
+    <string name="dxvk_use_config_desc">Liest die manuell erstellte Datei dxvk.conf im ausgewählten Spieldatenordner, zum Beispiel srceng/dxvk.conf.</string>
+    <string name="dxvk_preset_hud_fps">HUD: FPS und Gerät</string>
+    <string name="dxvk_preset_hud_stats">HUD: Leistung</string>
+    <string name="dxvk_preset_debug_log">Debug-Protokoll</string>
     <string name="md3_resolution">Auflösung</string>
     <string name="md3_resolution_desc">Bildschirmauflösung des Spiels. Fügt \'-w &lt;Breite&gt; -h &lt;Höhe&gt;\' zur Startkommandozeile hinzu. „Standard“ übergibt keine Auflösung und behält die Spieleinstellung bei; „Gerätenative Auflösung verwenden“ übergibt die physische Displayauflösung.</string>
     <string name="md3_res_mode_default">Standard (Spieleinstellung übernehmen)</string>

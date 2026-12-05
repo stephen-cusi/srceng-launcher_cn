@@ -166,6 +166,17 @@ XMR(Monero):48iXvX61MU24m5VGc77rXQYKmoww3dZh6hn7mEwDaLVTfGhyBKq2teoPpeBq6xvqj4it
     <string name="md3_render_backend">渲染后端</string>
     <string name="md3_render_backend_desc">更改会在下次启动游戏时生效。</string>
     <string name="md3_render_backend_dxvk">DXVK（Vulkan，实验性）</string>
+    <string name="dxvk_environment">DXVK 环境变量</string>
+    <string name="dxvk_environment_help">每行输入一个 DXVK_NAME=value。留空时使用 DXVK 默认值。</string>
+    <string name="dxvk_environment_input">变量设置</string>
+    <string name="dxvk_environment_invalid_line">请检查第 %1$d 行的变量名和值。每个变量只能出现一次。</string>
+    <string name="dxvk_environment_limit">最多可输入 32 个变量，总长度不超过 8192 个字符。</string>
+    <string name="dxvk_environment_clear">清空</string>
+    <string name="dxvk_use_config">使用 dxvk.conf</string>
+    <string name="dxvk_use_config_desc">读取你在所选游戏数据目录中手动创建的 dxvk.conf，例如 srceng/dxvk.conf。</string>
+    <string name="dxvk_preset_hud_fps">HUD：帧率和设备</string>
+    <string name="dxvk_preset_hud_stats">HUD：性能统计</string>
+    <string name="dxvk_preset_debug_log">调试日志</string>
     <string name="md3_resolution">分辨率</string>
     <string name="md3_resolution_desc">游戏画面分辨率。会自动在启动参数中追加 \'-w {宽度} -h {高度}\'；「默认」不传入分辨率参数、跟随游戏内设置；选择「使用本机分辨率」时传入设备物理分辨率。</string>
     <string name="md3_res_mode_default">默认（跟随游戏内设置）</string>

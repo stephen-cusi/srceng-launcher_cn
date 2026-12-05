@@ -6,10 +6,6 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.util.Log
 import java.io.File
-import java.io.IOException
-import java.nio.file.FileAlreadyExistsException
-import java.nio.file.Files
-import java.nio.file.StandardOpenOption
 import java.util.Locale
 import me.nillerusr.ExtractAssets
 import me.nillerusr.LauncherActivity
@@ -97,30 +93,6 @@ class ValveActivity2 {
             return if (gameinfo == -1) -1 else 1
         }
 
-        private fun configureDxvk(context: Context, gamePath: String) {
-            val selectedRoot = File(gamePath)
-            val resourceRoot = try {
-                selectedRoot.canonicalFile
-            } catch (error: IOException) {
-                Log.w("SRCAPK", "Could not resolve game root ${selectedRoot.path}", error)
-                selectedRoot.absoluteFile
-            }
-            val config = File(resourceRoot, "dxvk.conf")
-            if (!config.exists()) {
-                try {
-                    val defaults = context.assets.open(config.name).use { it.readBytes() }
-                    Files.write(config.toPath(), defaults, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)
-                } catch (_: FileAlreadyExistsException) {
-                    // Another launch created the config after the existence check.
-                } catch (error: IOException) {
-                    Log.w("SRCAPK", "Could not create DXVK settings at ${config.path}", error)
-                }
-            } else if (!config.isFile || !config.canRead()) {
-                Log.w("SRCAPK", "DXVK settings are not readable at ${config.path}")
-            }
-            setenv("DXVK_CONFIG_FILE", config.path, 1)
-        }
-
         @JvmStatic
         fun initNatives(context: Context, intent: Intent) {
             val preferences = context.getSharedPreferences("mod", 0)
@@ -189,7 +161,7 @@ class ValveActivity2 {
                 if (preferences.getBoolean("rodir", false)) LauncherActivity.getAndroidDataDir() else gamePath,
                 1
             )
-            if (renderBackend == RENDER_BACKEND_DXVK) configureDxvk(context, gamePath)
+            DxvkSettings.apply(preferences, gamePath, renderBackend == RENDER_BACKEND_DXVK)
 
             Log.v("SRCAPK", "argv=$arguments")
             setArgs(arguments)

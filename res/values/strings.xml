@@ -166,6 +166,17 @@
     <string name="md3_render_backend">Rendering backend</string>
     <string name="md3_render_backend_desc">Changes apply the next time you launch the game.</string>
     <string name="md3_render_backend_dxvk">DXVK (Vulkan, experimental)</string>
+    <string name="dxvk_environment">DXVK environment variables</string>
+    <string name="dxvk_environment_help">Enter one DXVK_NAME=value pair per line. Leave this empty to use DXVK defaults.</string>
+    <string name="dxvk_environment_input">Variable overrides</string>
+    <string name="dxvk_environment_invalid_line">Check the variable name and value on line %1$d. Each variable can appear once.</string>
+    <string name="dxvk_environment_limit">Use up to 32 variables and 8,192 characters in total.</string>
+    <string name="dxvk_environment_clear">Clear</string>
+    <string name="dxvk_use_config">Use dxvk.conf</string>
+    <string name="dxvk_use_config_desc">Reads a dxvk.conf file you create in the selected game data folder (for example, srceng/dxvk.conf).</string>
+    <string name="dxvk_preset_hud_fps">HUD: FPS and device</string>
+    <string name="dxvk_preset_hud_stats">HUD: performance</string>
+    <string name="dxvk_preset_debug_log">Debug logging</string>
     <string name="md3_render_backend_togles" translatable="false">TOGLES (OpenGL ES)</string>
     <string name="md3_resolution">Resolution</string>
     <string name="md3_resolution_desc">Game screen resolution. Appends \'-w &lt;width&gt; -h &lt;height&gt;\' to the launch command line. \"Default\" passes no resolution so the in-game setting is kept; \"Use device native\" passes the physical display resolution.</string>

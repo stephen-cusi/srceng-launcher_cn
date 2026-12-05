@@ -160,6 +160,17 @@
     <string name="md3_render_backend">Система рендеринга</string>
     <string name="md3_render_backend_desc">Изменения вступят в силу при следующем запуске игры.</string>
     <string name="md3_render_backend_dxvk">DXVK (Vulkan, экспериментальный)</string>
+    <string name="dxvk_environment">Переменные среды DXVK</string>
+    <string name="dxvk_environment_help">Введите по одной паре DXVK_NAME=значение на строку. Пустое поле сохраняет значения DXVK по умолчанию.</string>
+    <string name="dxvk_environment_input">Переопределения переменных</string>
+    <string name="dxvk_environment_invalid_line">Проверьте имя и значение переменной в строке %1$d. Указывайте каждую переменную только один раз.</string>
+    <string name="dxvk_environment_limit">Можно ввести до 32 переменных и не более 8192 символов.</string>
+    <string name="dxvk_environment_clear">Очистить</string>
+    <string name="dxvk_use_config">Использовать dxvk.conf</string>
+    <string name="dxvk_use_config_desc">Читает файл dxvk.conf, созданный вручную в выбранной папке игровых данных, например srceng/dxvk.conf.</string>
+    <string name="dxvk_preset_hud_fps">HUD: FPS и устройство</string>
+    <string name="dxvk_preset_hud_stats">HUD: производительность</string>
+    <string name="dxvk_preset_debug_log">Отладочный журнал</string>
     <string name="md3_resolution">Разрешение</string>
     <string name="md3_resolution_desc">Разрешение экрана игры. Добавляет \'-w &lt;ширина&gt; -h &lt;высота&gt;\' в командную строку. «По умолчанию» не передаёт разрешение и сохраняет настройку игры; «Использовать разрешение устройства» передаёт физическое разрешение дисплея.</string>
     <string name="md3_res_mode_default">По умолчанию (использовать настройку в игре)</string>

@@ -272,6 +272,31 @@
                     android:minHeight="48dp"
                     android:text="@string/md3_render_backend_dxvk"/>
             </RadioGroup>
+            <LinearLayout
+                android:id="@+id/md3_dxvk_options"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/md3_dxvk_environment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:tag="tonal"
+                    android:text="@string/dxvk_environment"/>
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/md3_dxvk_use_config"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/dxvk_use_config"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:tag="subtitle"
+                    android:text="@string/dxvk_use_config_desc"
+                    android:textSize="12sp"/>
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Resolution mode card -->

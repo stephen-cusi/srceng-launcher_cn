@@ -160,6 +160,17 @@
     <string name="md3_render_backend">Motor de renderizado</string>
     <string name="md3_render_backend_desc">Los cambios se aplican la próxima vez que inicies el juego.</string>
     <string name="md3_render_backend_dxvk">DXVK (Vulkan, experimental)</string>
+    <string name="dxvk_environment">Variables de entorno de DXVK</string>
+    <string name="dxvk_environment_help">Introduce un par DXVK_NOMBRE=valor por línea. Deja el campo vacío para usar los valores predeterminados de DXVK.</string>
+    <string name="dxvk_environment_input">Variables personalizadas</string>
+    <string name="dxvk_environment_invalid_line">Revisa el nombre y el valor de la variable en la línea %1$d. Cada variable solo puede aparecer una vez.</string>
+    <string name="dxvk_environment_limit">Usa hasta 32 variables y 8192 caracteres en total.</string>
+    <string name="dxvk_environment_clear">Borrar</string>
+    <string name="dxvk_use_config">Usar dxvk.conf</string>
+    <string name="dxvk_use_config_desc">Lee el archivo dxvk.conf que crees en la carpeta de datos del juego seleccionada, por ejemplo srceng/dxvk.conf.</string>
+    <string name="dxvk_preset_hud_fps">HUD: FPS y dispositivo</string>
+    <string name="dxvk_preset_hud_stats">HUD: rendimiento</string>
+    <string name="dxvk_preset_debug_log">Registro de depuración</string>
     <string name="md3_resolution">Resolución</string>
     <string name="md3_resolution_desc">Resolución de pantalla del juego. Añade \'-w &lt;ancho&gt; -h &lt;alto&gt;\' a la línea de comandos. «Predeterminado» no pasa ninguna resolución y conserva el ajuste del juego; «Usar resolución nativa del dispositivo» pasa la resolución física de la pantalla.</string>
     <string name="md3_res_mode_default">Predeterminado (usar el ajuste del juego)</string>
