@@ -543,7 +543,7 @@ open class SettingsActivity : Activity() {
             if (flow.working) return@setOnClickListener
             val complete = flow.start(refresh = false)
             renderSteamAccount()
-            SteamBrowserSignIn.beginLogin(this, complete)
+            SteamBrowserSignIn.beginLogin(this, complete) { flow.owner?.renderSteamAccount() }
         }
         optFind<View>(R.id.steam_refresh)?.setOnClickListener {
             val flow = steamAccount

@@ -77,6 +77,7 @@ object SteamBrowserSignIn {
     private val worker = Executors.newFixedThreadPool(2)
     private val lock = Any()
     private var active: Operation? = null
+    private var enrichment: Operation? = null
     private var generation = 0L
 
     private class Operation(val generation: Long, lifetimeMs: Long) {
@@ -122,9 +123,12 @@ object SteamBrowserSignIn {
 
     fun getProfile(context: Context): Profile? = synchronized(lock) { readProfile(context) }
 
-    fun beginLogin(activity: Activity, done: (Result<Profile>) -> Unit) {
+    fun beginLogin(activity: Activity, done: (Result<Profile>) -> Unit, onProfileUpdated: (() -> Unit)? = null) {
         val parent = WeakReference(activity)
-        start(activity.applicationContext, signInLifetimeMs, done) { operation -> signIn(parent, operation) }
+        val context = activity.applicationContext
+        start(context, signInLifetimeMs, done, afterSave = { operation, profile ->
+            enrichProfile(context, operation.generation, profile, onProfileUpdated)
+        }) { operation -> signIn(parent, operation) }
     }
 
     fun refresh(context: Context, done: (Result<Profile>) -> Unit) {
@@ -136,25 +140,32 @@ object SteamBrowserSignIn {
     }
 
     fun cancel() {
-        val previous = synchronized(lock) {
-            generation++
-            active.also { active = null }
-        }
-        previous?.close()
+        synchronized(lock) { invalidateOperations() }
     }
 
     fun signOut(context: Context) {
-        val previous = synchronized(lock) {
-            generation++
+        synchronized(lock) {
+            invalidateOperations()
             cache(context).delete()
-            active.also { active = null }
         }
-        previous?.close()
     }
 
-    private fun start(context: Context, lifetimeMs: Long, done: (Result<Profile>) -> Unit, request: (Operation) -> Profile) {
+    private fun invalidateOperations() {
+        generation++
+        active?.close()
+        active = null
+        enrichment?.close()
+        enrichment = null
+    }
+
+    private fun start(context: Context, lifetimeMs: Long, done: (Result<Profile>) -> Unit,
+                      afterSave: ((Operation, Profile) -> Unit)? = null, request: (Operation) -> Profile) {
         val operation = synchronized(lock) {
-            if (active == null) Operation(++generation, lifetimeMs).also { active = it } else null
+            if (active != null) null else {
+                enrichment?.close()
+                enrichment = null
+                Operation(++generation, lifetimeMs).also { active = it }
+            }
         }
         if (operation == null) {
             main.post { done(Result.failure(SignInException(Failure.BUSY))) }
@@ -184,6 +195,35 @@ object SteamBrowserSignIn {
             }
             main.post {
                 if (synchronized(lock) { generation == operation.generation }) done(completed)
+            }
+            completed.getOrNull()?.let { afterSave?.invoke(operation, it) }
+        }
+    }
+
+    private fun enrichProfile(context: Context, loginGeneration: Long, profile: Profile, onUpdated: (() -> Unit)?) {
+        val operation = synchronized(lock) {
+            if (generation != loginGeneration) return
+            Operation(loginGeneration, networkLifetimeMs).also { enrichment = it }
+        }
+        val details = try {
+            publicProfile(profile.steamId, operation, profile)
+        } catch (_: Exception) {
+            null
+        }
+        val saved = synchronized(lock) {
+            if (enrichment !== operation) return
+            enrichment = null
+            if (details == null || (details.displayName.isEmpty() && details.avatarJpeg == null)) return
+            try {
+                writeProfile(context, details)
+                true
+            } catch (_: IOException) {
+                false
+            }
+        }
+        if (saved && onUpdated != null) {
+            main.post {
+                if (synchronized(lock) { generation == loginGeneration }) onUpdated()
             }
         }
     }
@@ -279,10 +319,9 @@ object SteamBrowserSignIn {
             reply(socket, 403, "Forbidden", "Steam could not verify this sign-in. Return to the launcher and retry.")
             throw e
         }
-        val profile = publicProfile(id, operation) ?: Profile(id, "", null)
         operation.checkActive()
-        reply(socket, 200, "OK", "Steam sign-in verified. You can close this tab and return to the launcher.")
-        return profile
+        reply(socket, 200, "OK", "Steam sign-in verified. Return to the launcher to continue.")
+        return Profile(id, "", null)
     }
 
     private fun readCallback(socket: Socket, host: String, path: String, operation: Operation): String? {
