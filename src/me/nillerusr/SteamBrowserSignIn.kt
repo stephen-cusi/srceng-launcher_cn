@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.AtomicFile
+import android.util.Log
 import android.util.Xml
 import java.io.ByteArrayOutputStream
 import java.io.DataInputStream
@@ -191,9 +192,10 @@ object SteamBrowserSignIn {
         ServerSocket().use { server ->
             operation.attach(server)
             try {
-                server.bind(InetSocketAddress(InetAddress.getByName("127.0.0.1"), 4))
+                server.bind(InetSocketAddress(InetAddress.getByName("127.0.0.1"), 0), 4)
             } catch (_: IOException) {
-                throw SignInException(Failure.BROWSER)
+                Log.w("SteamBrowserSignIn", "Could not open the local Steam callback listener.")
+                throw SignInException(Failure.NETWORK)
             }
             val host = "127.0.0.1:${server.localPort}"
             val state = Base64.getUrlEncoder().withoutPadding().encodeToString(ByteArray(32).also(random::nextBytes))
