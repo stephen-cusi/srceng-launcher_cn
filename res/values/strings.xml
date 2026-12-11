@@ -312,4 +312,17 @@
     <string name="vpk_preview_playing">Playing…</string>
     <string name="vpk_preview_paused">Paused</string>
     <string name="vpk_preview_failed">Playback failed: %1$s</string>
+    <string name="steam_account">Steam account</string>
+    <string name="steam_sign_in">Sign in with Steam</string>
+    <string name="steam_signed_out">Sign in to use your Steam nickname and avatar in the game.</string>
+    <string name="steam_id_value">SteamID64: %1$s</string>
+    <string name="steam_refresh">Refresh profile</string>
+    <string name="steam_refreshing">Refreshing Steam profile…</string>
+    <string name="steam_browser_wait">Finish signing in to Steam in your browser…</string>
+    <string name="steam_unlink">Unlink Steam</string>
+    <string name="steam_unlink_confirm">Remove the Steam profile saved by this launcher from the app and from game folders?</string>
+    <string name="steam_error_generic">Could not load the Steam profile. Try again.</string>
+    <string name="steam_error_browser">Could not open a browser for Steam sign-in.</string>
+    <string name="steam_error_expired">Steam sign-in expired. Try again.</string>
+    <string name="steam_error_storage">Could not save the Steam profile on this device.</string>
 </resources>

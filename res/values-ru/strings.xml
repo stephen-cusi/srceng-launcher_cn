@@ -273,4 +273,17 @@
     <string name="md3_section_navigation">Навигация</string>
     <string name="md3_predictive_back">Предиктивный возврат</string>
     <string name="md3_predictive_back_desc">Предпросмотр экрана при возврате (Android 13+)</string>
+    <string name="steam_account">Аккаунт Steam</string>
+    <string name="steam_sign_in">Войти через Steam</string>
+    <string name="steam_signed_out">Войдите, чтобы использовать имя и аватар Steam в игре.</string>
+    <string name="steam_id_value">SteamID64: %1$s</string>
+    <string name="steam_refresh">Обновить профиль</string>
+    <string name="steam_refreshing">Обновление профиля Steam…</string>
+    <string name="steam_browser_wait">Завершите вход в Steam в браузере…</string>
+    <string name="steam_unlink">Отвязать Steam</string>
+    <string name="steam_unlink_confirm">Удалить профиль Steam, сохранённый этим лаунчером, из приложения и папок игры?</string>
+    <string name="steam_error_generic">Не удалось загрузить профиль Steam. Попробуйте ещё раз.</string>
+    <string name="steam_error_browser">Не удалось открыть браузер для входа в Steam.</string>
+    <string name="steam_error_expired">Время ожидания входа в Steam истекло. Попробуйте ещё раз.</string>
+    <string name="steam_error_storage">Не удалось сохранить профиль Steam на этом устройстве.</string>
 </resources>

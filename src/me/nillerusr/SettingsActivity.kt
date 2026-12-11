@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.content.res.Configuration
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
@@ -86,6 +87,44 @@ open class SettingsActivity : Activity() {
     private var selectedUpdateChannel = UpdateSystem.CHANNEL_STABLE
     private var selectedUpdateMirror = UpdateSystem.MIRROR_AUTO
 
+    private class SteamAccountFlow {
+        var owner: SettingsActivity? = null
+        var working = false
+            private set
+        var refreshing = false
+            private set
+        var error: SteamBrowserSignIn.Failure? = null
+        private var attempt = 0
+
+        fun start(refresh: Boolean): (Result<SteamBrowserSignIn.Profile>) -> Unit {
+            val current = ++attempt
+            working = true
+            refreshing = refresh
+            error = null
+            return { result ->
+                if (current == attempt) {
+                    working = false
+                    error = (result.exceptionOrNull() as? SteamBrowserSignIn.SignInException)?.failure
+                        ?: if (result.isFailure) SteamBrowserSignIn.Failure.NETWORK else null
+                    owner?.renderSteamAccount()
+                }
+            }
+        }
+
+        fun cancel() {
+            ++attempt
+            working = false
+            error = null
+            SteamBrowserSignIn.cancel()
+        }
+    }
+
+    private val steamAccount by lazy {
+        lastNonConfigurationInstance as? SteamAccountFlow ?: SteamAccountFlow()
+    }
+
+    override fun onRetainNonConfigurationInstance(): Any = steamAccount
+
     override fun onCreate(savedInstanceState: Bundle?) {
         Md3Theme.applyBeforeOnCreate(this)
         super.onCreate(savedInstanceState)
@@ -101,6 +140,7 @@ open class SettingsActivity : Activity() {
         buildResolutionPresetSpinner()
         buildUpdateChannelSpinner()
         bindListeners()
+        bindSteamAccount()
         updateSeedVisualState()
         updateResolutionVisibility()
     }
@@ -496,6 +536,83 @@ open class SettingsActivity : Activity() {
         })
     }
 
+    private fun bindSteamAccount() {
+        steamAccount.owner = this
+        optFind<View>(R.id.steam_sign_in)?.setOnClickListener {
+            val flow = steamAccount
+            if (flow.working) return@setOnClickListener
+            val complete = flow.start(refresh = false)
+            renderSteamAccount()
+            SteamBrowserSignIn.beginLogin(this, complete)
+        }
+        optFind<View>(R.id.steam_refresh)?.setOnClickListener {
+            val flow = steamAccount
+            if (flow.working) return@setOnClickListener
+            val complete = flow.start(refresh = true)
+            renderSteamAccount()
+            SteamBrowserSignIn.refresh(applicationContext, complete)
+        }
+        optFind<View>(R.id.steam_cancel)?.setOnClickListener {
+            steamAccount.cancel()
+            renderSteamAccount()
+        }
+        optFind<View>(R.id.steam_unlink)?.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.steam_unlink)
+                .setMessage(R.string.steam_unlink_confirm)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.steam_unlink) { _, _ ->
+                    SteamBrowserSignIn.signOut(applicationContext)
+                    SteamProfileMirror.clear(applicationContext)
+                    steamAccount.error = null
+                    renderSteamAccount()
+                }
+                .show().also { Md3Theme.applyDialog(it) }
+        }
+        renderSteamAccount()
+    }
+
+    private fun renderSteamAccount() {
+        val profile = SteamBrowserSignIn.getProfile(applicationContext)
+        val working = steamAccount.working
+        optFind<View>(R.id.steam_sign_in)?.visibility = if (profile == null && !working) View.VISIBLE else View.GONE
+        optFind<View>(R.id.steam_refresh)?.visibility = if (profile != null && !working) View.VISIBLE else View.GONE
+        optFind<View>(R.id.steam_unlink)?.visibility = if (profile != null && !working) View.VISIBLE else View.GONE
+        optFind<View>(R.id.steam_cancel)?.visibility = if (working) View.VISIBLE else View.GONE
+        optFind<View>(R.id.steam_profile)?.visibility = if (profile == null) View.GONE else View.VISIBLE
+
+        if (profile != null) {
+            optFind<TextView>(R.id.steam_profile_name)?.text =
+                profile.displayName.ifEmpty { getString(R.string.steam_account) }
+            optFind<TextView>(R.id.steam_profile_id)?.text = getString(R.string.steam_id_value, profile.steamId)
+            val avatar = profile.avatarJpeg?.let { BitmapFactory.decodeByteArray(it, 0, it.size) }
+            optFind<ImageView>(R.id.steam_profile_avatar)?.apply {
+                setImageBitmap(avatar)
+                visibility = if (avatar == null) View.GONE else View.VISIBLE
+            }
+        }
+
+        val message = if (working) {
+            if (steamAccount.refreshing) R.string.steam_refreshing else R.string.steam_browser_wait
+        } else {
+            when (steamAccount.error) {
+                SteamBrowserSignIn.Failure.BROWSER -> R.string.steam_error_browser
+                SteamBrowserSignIn.Failure.EXPIRED -> R.string.steam_error_expired
+                SteamBrowserSignIn.Failure.STORAGE -> R.string.steam_error_storage
+                SteamBrowserSignIn.Failure.BUSY,
+                SteamBrowserSignIn.Failure.INVALID_RESPONSE,
+                SteamBrowserSignIn.Failure.NETWORK,
+                SteamBrowserSignIn.Failure.NO_PROFILE -> R.string.steam_error_generic
+                SteamBrowserSignIn.Failure.CANCELLED, null ->
+                    if (profile == null) R.string.steam_signed_out else null
+            }
+        }
+        optFind<TextView>(R.id.steam_status)?.apply {
+            visibility = if (message == null) View.GONE else View.VISIBLE
+            if (message != null) setText(message)
+        }
+    }
+
     private fun bindListeners() {
         darkGroup?.setOnCheckedChangeListener { _, checkedId ->
             val mode = if (checkedId == R.id.md3_dark_off) Md3Theme.THEME_LIGHT else if (checkedId == R.id.md3_dark_on) Md3Theme.THEME_DARK else Md3Theme.THEME_SYSTEM
@@ -724,6 +841,8 @@ open class SettingsActivity : Activity() {
     }
 
     override fun onDestroy() {
+        if (steamAccount.owner === this) steamAccount.owner = null
+        if (!isChangingConfigurations && steamAccount.working) steamAccount.cancel()
         if (::predictiveBack.isInitialized) predictiveBack.release()
         super.onDestroy()
     }

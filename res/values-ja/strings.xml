@@ -273,4 +273,17 @@
     <string name="md3_section_navigation">ナビゲーション</string>
     <string name="md3_predictive_back">予測型「戻る」</string>
     <string name="md3_predictive_back_desc">戻る操作中に移動先をプレビュー（Android 13+）</string>
+    <string name="steam_account">Steam アカウント</string>
+    <string name="steam_sign_in">Steam でサインイン</string>
+    <string name="steam_signed_out">サインインすると、Steam のニックネームとアバターをゲーム内で使用できます。</string>
+    <string name="steam_id_value">SteamID64：%1$s</string>
+    <string name="steam_refresh">プロフィールを更新</string>
+    <string name="steam_refreshing">Steam プロフィールを更新しています…</string>
+    <string name="steam_browser_wait">ブラウザーで Steam へのサインインを完了してください…</string>
+    <string name="steam_unlink">Steam の連携を解除</string>
+    <string name="steam_unlink_confirm">このランチャーが保存した Steam プロフィールを、アプリとゲームのフォルダーから削除しますか？</string>
+    <string name="steam_error_generic">Steam プロフィールを読み込めませんでした。もう一度お試しください。</string>
+    <string name="steam_error_browser">Steam にサインインするためのブラウザーを開けませんでした。</string>
+    <string name="steam_error_expired">Steam へのサインインがタイムアウトしました。もう一度お試しください。</string>
+    <string name="steam_error_storage">この端末に Steam プロフィールを保存できませんでした。</string>
 </resources>

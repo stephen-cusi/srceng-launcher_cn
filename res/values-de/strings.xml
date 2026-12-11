@@ -273,4 +273,17 @@
     <string name="md3_section_navigation">Navigation</string>
     <string name="md3_predictive_back">Vorausschauende Zurück-Geste</string>
     <string name="md3_predictive_back_desc">Ziel beim Zurückwischen anzeigen (Android 13+)</string>
+    <string name="steam_account">Steam-Konto</string>
+    <string name="steam_sign_in">Mit Steam anmelden</string>
+    <string name="steam_signed_out">Melde dich an, um deinen Steam-Namen und Avatar im Spiel zu verwenden.</string>
+    <string name="steam_id_value">SteamID64: %1$s</string>
+    <string name="steam_refresh">Profil aktualisieren</string>
+    <string name="steam_refreshing">Steam-Profil wird aktualisiert…</string>
+    <string name="steam_browser_wait">Schließe die Steam-Anmeldung in deinem Browser ab…</string>
+    <string name="steam_unlink">Steam-Verknüpfung lösen</string>
+    <string name="steam_unlink_confirm">Das von diesem Launcher gespeicherte Steam-Profil aus der App und den Spielordnern entfernen?</string>
+    <string name="steam_error_generic">Das Steam-Profil konnte nicht geladen werden. Versuche es erneut.</string>
+    <string name="steam_error_browser">Für die Steam-Anmeldung konnte kein Browser geöffnet werden.</string>
+    <string name="steam_error_expired">Die Steam-Anmeldung ist abgelaufen. Versuche es erneut.</string>
+    <string name="steam_error_storage">Das Steam-Profil konnte nicht auf diesem Gerät gespeichert werden.</string>
 </resources>

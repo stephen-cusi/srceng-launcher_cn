@@ -312,4 +312,17 @@ XMR(Monero):48iXvX61MU24m5VGc77rXQYKmoww3dZh6hn7mEwDaLVTfGhyBKq2teoPpeBq6xvqj4it
     <string name="vpk_preview_playing">播放中…</string>
     <string name="vpk_preview_paused">已暂停</string>
     <string name="vpk_preview_failed">播放失败：%1$s</string>
+    <string name="steam_account">Steam 账户</string>
+    <string name="steam_sign_in">使用 Steam 登录</string>
+    <string name="steam_signed_out">登录后可在游戏中显示 Steam 昵称和头像。</string>
+    <string name="steam_id_value">SteamID64：%1$s</string>
+    <string name="steam_refresh">刷新资料</string>
+    <string name="steam_refreshing">正在刷新 Steam 资料…</string>
+    <string name="steam_browser_wait">请在浏览器中完成 Steam 登录…</string>
+    <string name="steam_unlink">解除 Steam 绑定</string>
+    <string name="steam_unlink_confirm">要从启动器及游戏目录中移除由启动器保存的 Steam 资料吗？</string>
+    <string name="steam_error_generic">无法加载 Steam 资料，请重试。</string>
+    <string name="steam_error_browser">无法打开浏览器进行 Steam 登录。</string>
+    <string name="steam_error_expired">Steam 登录已超时，请重试。</string>
+    <string name="steam_error_storage">无法在此设备上保存 Steam 资料。</string>
 </resources>

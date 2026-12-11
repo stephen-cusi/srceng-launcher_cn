@@ -6,9 +6,12 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.util.Log
 import java.io.File
+import java.io.IOException
 import java.util.Locale
 import me.nillerusr.ExtractAssets
 import me.nillerusr.LauncherActivity
+import me.nillerusr.SteamBrowserSignIn
+import me.nillerusr.SteamProfileMirror
 import me.nillerusr.md3.Md3Theme
 
 class ValveActivity2 {
@@ -77,6 +80,25 @@ class ValveActivity2 {
             return if (gameinfo == -1) -1 else 1
         }
 
+        private fun exportSteamProfile(context: Context, engineRoot: String, gameDirectory: String) {
+            val profile = SteamBrowserSignIn.getProfile(context)
+            if (profile == null) {
+                SteamProfileMirror.clear(context)
+                return
+            }
+            try {
+                val root = File(engineRoot).canonicalFile
+                val mod = File(root, gameDirectory).canonicalFile
+                if (mod.parentFile == root && mod.name == gameDirectory && isModGameinfoExists(mod.path)) {
+                    SteamProfileMirror.export(context, mod, profile)
+                }
+            } catch (error: IOException) {
+                Log.w("SRCAPK", "Could not resolve the mod directory for Steam profile export", error)
+            } catch (error: SecurityException) {
+                Log.w("SRCAPK", "Could not access the mod directory for Steam profile export", error)
+            }
+        }
+
         @JvmStatic
         fun initNatives(context: Context, intent: Intent) {
             val preferences = context.getSharedPreferences("mod", 0)
@@ -138,11 +160,9 @@ class ValveActivity2 {
             setenv("LANG", Md3Theme.getRealSystemLocale().toString(), 1)
             setenv("APP_DATA_PATH", applicationInfo.dataDir, 1)
             setenv("APP_LIB_PATH", applicationInfo.nativeLibraryDir, 1)
-            setenv(
-                "VALVE_GAME_PATH",
-                if (preferences.getBoolean("rodir", false)) LauncherActivity.getAndroidDataDir() else gamePath,
-                1
-            )
+            val engineRoot = if (preferences.getBoolean("rodir", false)) LauncherActivity.getAndroidDataDir() else gamePath
+            setenv("VALVE_GAME_PATH", engineRoot, 1)
+            exportSteamProfile(context, engineRoot, gameDirectory)
 
             Log.v("SRCAPK", "argv=$arguments")
             setArgs(arguments)

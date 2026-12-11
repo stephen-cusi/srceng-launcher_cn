@@ -273,4 +273,17 @@
     <string name="md3_section_navigation">Navigation</string>
     <string name="md3_predictive_back">Retour prédictif</string>
     <string name="md3_predictive_back_desc">Prévisualiser la destination du retour (Android 13+)</string>
+    <string name="steam_account">Compte Steam</string>
+    <string name="steam_sign_in">Se connecter avec Steam</string>
+    <string name="steam_signed_out">Connectez-vous pour utiliser votre pseudo et votre avatar Steam dans le jeu.</string>
+    <string name="steam_id_value">SteamID64 : %1$s</string>
+    <string name="steam_refresh">Actualiser le profil</string>
+    <string name="steam_refreshing">Actualisation du profil Steam…</string>
+    <string name="steam_browser_wait">Terminez la connexion à Steam dans votre navigateur…</string>
+    <string name="steam_unlink">Dissocier Steam</string>
+    <string name="steam_unlink_confirm">Supprimer de l’application et des dossiers du jeu le profil Steam enregistré par ce lanceur ?</string>
+    <string name="steam_error_generic">Impossible de charger le profil Steam. Réessayez.</string>
+    <string name="steam_error_browser">Impossible d’ouvrir un navigateur pour la connexion à Steam.</string>
+    <string name="steam_error_expired">La connexion à Steam a expiré. Réessayez.</string>
+    <string name="steam_error_storage">Impossible d’enregistrer le profil Steam sur cet appareil.</string>
 </resources>

@@ -273,4 +273,17 @@
     <string name="md3_section_navigation">탐색</string>
     <string name="md3_predictive_back">예측 뒤로가기</string>
     <string name="md3_predictive_back_desc">뒤로가기 중 대상 화면 미리보기(Android 13+)</string>
+    <string name="steam_account">Steam 계정</string>
+    <string name="steam_sign_in">Steam으로 로그인</string>
+    <string name="steam_signed_out">로그인하면 게임에서 Steam 닉네임과 아바타를 사용할 수 있습니다.</string>
+    <string name="steam_id_value">SteamID64: %1$s</string>
+    <string name="steam_refresh">프로필 새로고침</string>
+    <string name="steam_refreshing">Steam 프로필을 새로고침하는 중…</string>
+    <string name="steam_browser_wait">브라우저에서 Steam 로그인을 완료하세요…</string>
+    <string name="steam_unlink">Steam 연결 해제</string>
+    <string name="steam_unlink_confirm">이 런처가 저장한 Steam 프로필을 앱과 게임 폴더에서 제거할까요?</string>
+    <string name="steam_error_generic">Steam 프로필을 불러올 수 없습니다. 다시 시도하세요.</string>
+    <string name="steam_error_browser">Steam 로그인용 브라우저를 열 수 없습니다.</string>
+    <string name="steam_error_expired">Steam 로그인 시간이 만료되었습니다. 다시 시도하세요.</string>
+    <string name="steam_error_storage">이 기기에 Steam 프로필을 저장할 수 없습니다.</string>
 </resources>

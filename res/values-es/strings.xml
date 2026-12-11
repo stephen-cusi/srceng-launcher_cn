@@ -273,4 +273,17 @@
     <string name="md3_section_navigation">Navegación</string>
     <string name="md3_predictive_back">Atrás predictivo</string>
     <string name="md3_predictive_back_desc">Previsualiza el destino al volver (Android 13+)</string>
+    <string name="steam_account">Cuenta de Steam</string>
+    <string name="steam_sign_in">Iniciar sesión con Steam</string>
+    <string name="steam_signed_out">Inicia sesión para usar tu apodo y avatar de Steam en el juego.</string>
+    <string name="steam_id_value">SteamID64: %1$s</string>
+    <string name="steam_refresh">Actualizar perfil</string>
+    <string name="steam_refreshing">Actualizando el perfil de Steam…</string>
+    <string name="steam_browser_wait">Completa el inicio de sesión de Steam en el navegador…</string>
+    <string name="steam_unlink">Desvincular Steam</string>
+    <string name="steam_unlink_confirm">¿Quieres eliminar de la aplicación y de las carpetas del juego el perfil de Steam guardado por este iniciador?</string>
+    <string name="steam_error_generic">No se pudo cargar el perfil de Steam. Inténtalo de nuevo.</string>
+    <string name="steam_error_browser">No se pudo abrir un navegador para iniciar sesión en Steam.</string>
+    <string name="steam_error_expired">El inicio de sesión de Steam ha caducado. Inténtalo de nuevo.</string>
+    <string name="steam_error_storage">No se pudo guardar el perfil de Steam en este dispositivo.</string>
 </resources>

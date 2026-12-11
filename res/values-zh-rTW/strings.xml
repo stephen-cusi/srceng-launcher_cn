@@ -276,4 +276,17 @@
     <string name="vpk_skip">略過</string>
     <string name="vpk_preview_reading">正在讀取檔案…</string><string name="vpk_preview_unreadable">此檔案無法預覽。</string><string name="vpk_preview_play">播放</string><string name="vpk_preview_pause">暫停</string><string name="vpk_preview_previous">上一首</string><string name="vpk_preview_next">下一首</string>    <string name="vpk_preview_seek">進度</string><string name="vpk_preview_autoplay">切換曲目後自動播放</string><string name="vpk_preview_tap_to_play">點擊播放</string><string name="vpk_preview_playing">播放中…</string><string name="vpk_preview_paused">已暫停</string><string name="vpk_preview_failed">播放失敗：%1$s</string>
     <string name="md3_launcher_subtitle">設定遊戲資源並快速啟動</string>
+    <string name="steam_account">Steam 帳戶</string>
+    <string name="steam_sign_in">使用 Steam 登入</string>
+    <string name="steam_signed_out">登入後可在遊戲中顯示 Steam 暱稱和頭像。</string>
+    <string name="steam_id_value">SteamID64：%1$s</string>
+    <string name="steam_refresh">重新整理資料</string>
+    <string name="steam_refreshing">正在重新整理 Steam 資料…</string>
+    <string name="steam_browser_wait">請在瀏覽器中完成 Steam 登入…</string>
+    <string name="steam_unlink">解除 Steam 綁定</string>
+    <string name="steam_unlink_confirm">要從啟動器及遊戲資料夾中移除由啟動器儲存的 Steam 資料嗎？</string>
+    <string name="steam_error_generic">無法載入 Steam 資料，請再試一次。</string>
+    <string name="steam_error_browser">無法開啟瀏覽器進行 Steam 登入。</string>
+    <string name="steam_error_expired">Steam 登入已逾時，請再試一次。</string>
+    <string name="steam_error_storage">無法在此裝置上儲存 Steam 資料。</string>
 </resources>
