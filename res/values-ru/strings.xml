@@ -41,7 +41,7 @@
     <string name="srceng_dir_unreadable">Не удалось открыть эту папку</string>
     <string name="srceng_dir_app_data">Приватное хранилище приложения</string>
     <string name="addon_manager">Управление аддонами</string>
-    <string name="addon_manager_desc">Включайте и отключайте аддоны из папки hl2sb/addons (папки и .gma-архивы).</string>
+    <string name="addon_manager_desc">Включайте и отключайте аддоны из папки addons игры по умолчанию (папки и .gma-архивы).</string>
     <string name="addon_manager_empty">В папке addons нет аддонов.</string>
     <string name="addon_manager_saved">Файл addons_disabled.txt сохранён</string>
     <string name="addon_manager_save_failed">Не удалось записать addons_disabled.txt</string>

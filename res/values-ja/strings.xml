@@ -41,7 +41,7 @@
     <string name="srceng_dir_unreadable">このフォルダーを開けません</string>
     <string name="srceng_dir_app_data">アプリ専用データディレクトリ</string>
     <string name="addon_manager">アドオン管理</string>
-    <string name="addon_manager_desc">hl2sb/addons フォルダーのアドオン（フォルダーと .gma）の有効/無効を切り替えます。</string>
+    <string name="addon_manager_desc">既定のゲームの addons フォルダーにあるアドオン（フォルダーと .gma アーカイブ）の有効・無効を切り替えます。</string>
     <string name="addon_manager_empty">addons フォルダーにアドオンがありません。</string>
     <string name="addon_manager_saved">addons_disabled.txt を保存しました</string>
     <string name="addon_manager_save_failed">addons_disabled.txt の書き込みに失敗しました</string>

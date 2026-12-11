@@ -11,14 +11,15 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import com.google.android.material.materialswitch.MaterialSwitch
+import com.valvesoftware.ValveActivity2
 import com.valvesoftware.source.R
 import java.io.File
 import java.io.IOException
 import me.nillerusr.md3.Md3Theme
 
 /**
- * HL2SB addon manager: lists <gamepath>/hl2sb/addons (folders + .gma archives)
- * and persists enable/disable state to <gamepath>/hl2sb/addons_disabled.txt,
+ * Lists the launcher's default mod's addons (folders + .gma archives)
+ * and persists enable/disable state to that mod's addons_disabled.txt,
  * the same file the engine reads (one name per line, '#' and ';' comments).
  */
 open class AddonManagerActivity : Activity() {
@@ -58,19 +59,19 @@ open class AddonManagerActivity : Activity() {
         super.onDestroy()
     }
 
-    private fun gameDirectory(): File? {
+    private fun resolveAddonsDirectory(): File {
         val preferences = getSharedPreferences("mod", 0)
-        val gamePath = preferences.getString("gamepath", LauncherActivity.getDefaultDir() + "/srceng")
-            ?: return null
-        return File(File(gamePath, "hl2sb"), "addons")
+        val root = ValveActivity2.resolveGameRoot(preferences)
+        val gameDirectory = ValveActivity2.resolveGameDirectory(root)
+        return File(root, "$gameDirectory/addons")
     }
 
     private fun disabledFile(): File? = addonsDirectory?.parentFile?.let { File(it, "addons_disabled.txt") }
 
     private fun reload() {
         listContainer.removeAllViews()
-        val directory = gameDirectory()
-        if (directory == null || !directory.isDirectory) {
+        val directory = resolveAddonsDirectory()
+        if (!directory.isDirectory) {
             statusView.setText(R.string.addon_manager_load_failed)
             return
         }

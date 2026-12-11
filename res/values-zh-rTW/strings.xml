@@ -16,6 +16,8 @@
     <string name="srceng_launcher_error_test_write">測試寫入失敗，所有檔案將儲存到：</string>
     <string name="srceng_launcher_error_no_permission">遊戲需要足夠的許可權才能執行。</string>
 
+    <string name="srceng_launcher_set">設定路徑</string>
+    <string name="srceng_launcher_error_find_gameinfo">找不到遊戲資源，請檢查遊戲資料夾是否正確。</string>
     <string name="srceng_launcher_command_args">命令列參數</string>
     <string name="srceng_launcher_game_path">遊戲資源路徑</string>
     <string name="srceng_launcher_set_game_path">設定遊戲資源路徑</string>
@@ -37,7 +39,7 @@
     <string name="srceng_dir_unreadable">無法開啟此目錄</string>
     <string name="srceng_dir_app_data">應用程式私有資料目錄</string>
     <string name="addon_manager">插件管理</string>
-    <string name="addon_manager_desc">啟用或停用 hl2sb addons 目錄中的插件（資料夾與 .gma 插件包）。</string>
+    <string name="addon_manager_desc">啟用或停用預設遊戲 addons 目錄中的插件（資料夾與 .gma 插件包）。</string>
     <string name="addon_manager_empty">addons 目錄中沒有插件。</string>
     <string name="addon_manager_saved">已儲存 addons_disabled.txt</string>
     <string name="addon_manager_save_failed">寫入 addons_disabled.txt 失敗</string>

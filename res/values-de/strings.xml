@@ -41,7 +41,7 @@
     <string name="srceng_dir_unreadable">Dieser Ordner kann nicht geöffnet werden</string>
     <string name="srceng_dir_app_data">Privater App-Datenspeicher</string>
     <string name="addon_manager">Addon-Verwaltung</string>
-    <string name="addon_manager_desc">Aktiviert oder deaktiviert Addons aus dem Ordner hl2sb/addons (Ordner und .gma-Archive).</string>
+    <string name="addon_manager_desc">Aktiviere oder deaktiviere Add-ons aus dem Ordner addons des Standardspiels (Ordner und .gma-Archive).</string>
     <string name="addon_manager_empty">Keine Addons im addons-Ordner gefunden.</string>
     <string name="addon_manager_saved">addons_disabled.txt gespeichert</string>
     <string name="addon_manager_save_failed">Schreiben von addons_disabled.txt fehlgeschlagen</string>

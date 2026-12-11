@@ -22,6 +22,8 @@ XMR(Monero):48iXvX61MU24m5VGc77rXQYKmoww3dZh6hn7mEwDaLVTfGhyBKq2teoPpeBq6xvqj4it
     <string name="srceng_launcher_error_missing_obb_b">路径上的文件</string>
     <string name="srceng_launcher_error_test_write">测试写入失败，所有文件将存储在</string>
     <string name="srceng_launcher_error_no_permission">没有权限，游戏就无法运行</string>
+    <string name="srceng_launcher_set">设置路径</string>
+    <string name="srceng_launcher_error_find_gameinfo">找不到游戏资源，请检查游戏目录是否正确。</string>
     <string name="srceng_launcher_command_args">命令行参数</string>
     <string name="srceng_launcher_game_path">游戏资源路径</string>
     <string name="srceng_launcher_set_game_path">选择游戏目录</string>
@@ -38,7 +40,7 @@ XMR(Monero):48iXvX61MU24m5VGc77rXQYKmoww3dZh6hn7mEwDaLVTfGhyBKq2teoPpeBq6xvqj4it
     <string name="srceng_dir_unreadable">无法打开此目录</string>
     <string name="srceng_dir_app_data">应用私有数据目录</string>
     <string name="addon_manager">插件管理</string>
-    <string name="addon_manager_desc">启用或禁用 hl2sb addons 目录中的插件（文件夹与 .gma 插件包）。</string>
+    <string name="addon_manager_desc">启用或禁用默认游戏 addons 目录中的插件（文件夹与 .gma 插件包）。</string>
     <string name="addon_manager_empty">addons 目录中没有插件。</string>
     <string name="addon_manager_saved">已保存 addons_disabled.txt</string>
     <string name="addon_manager_save_failed">写入 addons_disabled.txt 失败</string>

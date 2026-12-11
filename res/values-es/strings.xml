@@ -41,7 +41,7 @@
     <string name="srceng_dir_unreadable">No se puede abrir esta carpeta</string>
     <string name="srceng_dir_app_data">Datos privados de la aplicación</string>
     <string name="addon_manager">Gestor de addons</string>
-    <string name="addon_manager_desc">Activa o desactiva los addons de la carpeta hl2sb/addons (carpetas y archivos .gma).</string>
+    <string name="addon_manager_desc">Activa o desactiva los complementos de la carpeta addons del juego predeterminado (carpetas y archivos .gma).</string>
     <string name="addon_manager_empty">No hay addons en la carpeta addons.</string>
     <string name="addon_manager_saved">addons_disabled.txt guardado</string>
     <string name="addon_manager_save_failed">Error al escribir addons_disabled.txt</string>

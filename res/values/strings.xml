@@ -42,7 +42,7 @@
     <string name="srceng_dir_unreadable">This folder cannot be opened</string>
     <string name="srceng_dir_app_data">App private data</string>
     <string name="addon_manager">Addon manager</string>
-    <string name="addon_manager_desc">Enable or disable plugins from the hl2sb addons folder (folders and .gma archives).</string>
+    <string name="addon_manager_desc">Enable or disable add-ons from the default game’s addons folder (folders and .gma archives).</string>
     <string name="addon_manager_empty">No addons found in the addons folder.</string>
     <string name="addon_manager_saved">Saved addons_disabled.txt</string>
     <string name="addon_manager_save_failed">Failed to write addons_disabled.txt</string>

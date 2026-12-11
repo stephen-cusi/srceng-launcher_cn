@@ -310,12 +310,15 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         {
         	mBrokenLibraries = true; // Funny hack, but should work
             mSingleton = this;
-            MaterialAlertDialogBuilder dlgAlert = new MaterialAlertDialogBuilder(new ContextThemeWrapper(this, R.style.SrcEng_MD3));
-            dlgAlert.setTitle(getResources().getString(R.string.srceng_launcher_error));
-            if( preinitResult == -1 )
-                dlgAlert.setMessage(getResources().getString(R.string.srceng_launcher_error_find_platform));
-            else
-                dlgAlert.setMessage(getResources().getString(R.string.srceng_launcher_error_find_gameinfo));
+            Configuration configuration = new Configuration(getResources().getConfiguration());
+            Md3Theme.applyUiLocaleConfiguration(configuration, Md3Theme.getUiLang(this));
+            ContextThemeWrapper dialogContext = new ContextThemeWrapper(this, R.style.SrcEng_MD3);
+            dialogContext.applyOverrideConfiguration(configuration);
+            MaterialAlertDialogBuilder dlgAlert = new MaterialAlertDialogBuilder(dialogContext);
+            dlgAlert.setTitle(R.string.srceng_launcher_error);
+            dlgAlert.setMessage(preinitResult == -1
+                    ? R.string.srceng_launcher_error_find_platform
+                    : R.string.srceng_launcher_error_find_gameinfo);
             dlgAlert.setNegativeButton(R.string.srceng_launcher_set, new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int id) {

@@ -21,6 +21,8 @@ class ValveActivity2 {
 
         const val PREF_SKIP_INTRO = "skip_intro_video"
         const val PREF_NO_BACKGROUND_LEVEL = "no_background_level"
+        private const val DEFAULT_GAME_DIRECTORY = "garrysmod"
+        private const val LEGACY_GAME_DIRECTORY = "hl2sb"
 
         @JvmStatic
         external fun setArgs(args: String)
@@ -65,18 +67,28 @@ class ValveActivity2 {
             } == true
         }
 
+        internal fun resolveGameRoot(preferences: SharedPreferences): String {
+            if (preferences.getBoolean("rodir", false)) return LauncherActivity.getAndroidDataDir()
+            val defaultRoot = LauncherActivity.getDefaultDir() + "/srceng"
+            return preferences.getString("gamepath", defaultRoot) ?: defaultRoot
+        }
+
+        internal fun resolveGameDirectory(root: String, requested: String? = null): String {
+            if (!requested.isNullOrEmpty()) return requested
+            if (isModGameinfoExists(File(root, DEFAULT_GAME_DIRECTORY).path)) return DEFAULT_GAME_DIRECTORY
+            if (isModGameinfoExists(File(root, LEGACY_GAME_DIRECTORY).path)) return LEGACY_GAME_DIRECTORY
+            return DEFAULT_GAME_DIRECTORY
+        }
+
         @JvmStatic
         fun preInit(context: Context, intent: Intent): Int {
             val preferences = context.getSharedPreferences("mod", 0)
             mPref = preferences
-            val gamePath = preferences.getString(
-                "gamepath",
-                LauncherActivity.getDefaultDir() + "/srceng"
-            ) ?: LauncherActivity.getDefaultDir() + "/srceng"
-            val gameDirectory = intent.getStringExtra("gamedir").orEmpty().ifEmpty { "hl2sb" }
+            val engineRoot = resolveGameRoot(preferences)
+            val gameDirectory = resolveGameDirectory(engineRoot, intent.getStringExtra("gamedir"))
 
-            val gameinfo = findGameinfo(gamePath)
-            if (gameinfo == 0 || !isModGameinfoExists("$gamePath/$gameDirectory")) return 0
+            val gameinfo = findGameinfo(engineRoot)
+            if (gameinfo == 0 || !isModGameinfoExists(File(engineRoot, gameDirectory).path)) return 0
             return if (gameinfo == -1) -1 else 1
         }
 
@@ -104,11 +116,8 @@ class ValveActivity2 {
             val preferences = context.getSharedPreferences("mod", 0)
             mPref = preferences
             val applicationInfo = context.applicationInfo
-            val gamePath = preferences.getString(
-                "gamepath",
-                LauncherActivity.getDefaultDir() + "/srceng"
-            ) ?: LauncherActivity.getDefaultDir() + "/srceng"
-            val gameDirectory = intent.getStringExtra("gamedir").orEmpty().ifEmpty { "hl2sb" }
+            val engineRoot = resolveGameRoot(preferences)
+            val gameDirectory = resolveGameDirectory(engineRoot, intent.getStringExtra("gamedir"))
             val gameLibraryDirectory = intent.getStringExtra("gamelibdir")
             val customVpk = intent.getStringExtra("vpk")
             var arguments = intent.getStringExtra("argv").orEmpty()
@@ -160,7 +169,6 @@ class ValveActivity2 {
             setenv("LANG", Md3Theme.getRealSystemLocale().toString(), 1)
             setenv("APP_DATA_PATH", applicationInfo.dataDir, 1)
             setenv("APP_LIB_PATH", applicationInfo.nativeLibraryDir, 1)
-            val engineRoot = if (preferences.getBoolean("rodir", false)) LauncherActivity.getAndroidDataDir() else gamePath
             setenv("VALVE_GAME_PATH", engineRoot, 1)
             exportSteamProfile(context, engineRoot, gameDirectory)
 
