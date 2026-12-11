@@ -7,6 +7,7 @@ import android.window.OnBackInvokedDispatcher
 
 class PredictiveBackController(
     private val activity: Activity,
+    private val handlesBackInPlace: () -> Boolean = { false },
     private val onBack: () -> Unit
 ) {
     private var callback: OnBackInvokedCallback? = null
@@ -14,14 +15,17 @@ class PredictiveBackController(
     fun sync() {
         if (Build.VERSION.SDK_INT < 33) return
         val enabled = activity.getSharedPreferences(PREFS_NAME, 0).getBoolean(PREF_KEY, true)
-        if (enabled && callback == null) {
+        // An application callback intercepts back and suppresses the system
+        // destination preview. Only intercept for classic or in-place navigation.
+        val intercept = !enabled || handlesBackInPlace()
+        if (intercept && callback == null) {
             callback = OnBackInvokedCallback(onBack).also {
                 activity.onBackInvokedDispatcher.registerOnBackInvokedCallback(
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT,
                     it
                 )
             }
-        } else if (!enabled) {
+        } else if (!intercept) {
             release()
         }
     }

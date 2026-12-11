@@ -113,7 +113,7 @@
     <string name="md3_section_general">General</string>
     <string name="md3_section_navigation">Navigation</string>
     <string name="md3_predictive_back">Predictive back</string>
-    <string name="md3_predictive_back_desc">Preview the destination while swiping back (Android 13+)</string>
+    <string name="md3_predictive_back_desc">Preview the destination when swiping back from launcher pages (Android 13+).</string>
     <string name="md3_section_look">Look &amp; feel</string>
     <string name="md3_title_launcher">HL2Box</string>
     <string name="md3_launcher_subtitle">Configure resources and start the game</string>

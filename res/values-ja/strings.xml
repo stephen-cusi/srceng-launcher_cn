@@ -272,7 +272,7 @@
     <string name="md3_launcher_subtitle">ゲームリソースを設定して起動</string>
     <string name="md3_section_navigation">ナビゲーション</string>
     <string name="md3_predictive_back">予測型「戻る」</string>
-    <string name="md3_predictive_back_desc">戻る操作中に移動先をプレビュー（Android 13+）</string>
+    <string name="md3_predictive_back_desc">ランチャーの画面からスワイプで戻るときに、移動先をプレビューします（Android 13 以降）。</string>
     <string name="steam_account">Steam アカウント</string>
     <string name="steam_sign_in">Steam でサインイン</string>
     <string name="steam_signed_out">サインインすると、Steam のニックネームとアバターをゲーム内で使用できます。</string>

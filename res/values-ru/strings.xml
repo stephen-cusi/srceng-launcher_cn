@@ -272,7 +272,7 @@
     <string name="md3_launcher_subtitle">Настройка ресурсов и запуск игры</string>
     <string name="md3_section_navigation">Навигация</string>
     <string name="md3_predictive_back">Предиктивный возврат</string>
-    <string name="md3_predictive_back_desc">Предпросмотр экрана при возврате (Android 13+)</string>
+    <string name="md3_predictive_back_desc">Предпросмотр предыдущего экрана при жесте возврата со страниц лаунчера (Android 13 и новее).</string>
     <string name="steam_account">Аккаунт Steam</string>
     <string name="steam_sign_in">Войти через Steam</string>
     <string name="steam_signed_out">Войдите, чтобы использовать имя и аватар Steam в игре.</string>

@@ -272,7 +272,7 @@
     <string name="md3_launcher_subtitle">Configura los recursos e inicia el juego</string>
     <string name="md3_section_navigation">Navegación</string>
     <string name="md3_predictive_back">Atrás predictivo</string>
-    <string name="md3_predictive_back_desc">Previsualiza el destino al volver (Android 13+)</string>
+    <string name="md3_predictive_back_desc">Previsualiza el destino al deslizar para volver desde páginas del iniciador (Android 13 o posterior).</string>
     <string name="steam_account">Cuenta de Steam</string>
     <string name="steam_sign_in">Iniciar sesión con Steam</string>
     <string name="steam_signed_out">Inicia sesión para usar tu apodo y avatar de Steam en el juego.</string>

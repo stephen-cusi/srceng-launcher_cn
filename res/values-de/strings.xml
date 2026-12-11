@@ -272,7 +272,7 @@
     <string name="md3_launcher_subtitle">Ressourcen konfigurieren und Spiel starten</string>
     <string name="md3_section_navigation">Navigation</string>
     <string name="md3_predictive_back">Vorausschauende Zurück-Geste</string>
-    <string name="md3_predictive_back_desc">Ziel beim Zurückwischen anzeigen (Android 13+)</string>
+    <string name="md3_predictive_back_desc">Beim Zurückwischen in Launcher-Seiten das Ziel anzeigen (ab Android 13).</string>
     <string name="steam_account">Steam-Konto</string>
     <string name="steam_sign_in">Mit Steam anmelden</string>
     <string name="steam_signed_out">Melde dich an, um deinen Steam-Namen und Avatar im Spiel zu verwenden.</string>

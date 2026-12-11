@@ -138,7 +138,9 @@ open class LauncherActivity : Activity() {
         mPref = getSharedPreferences("mod", 0)
         setContentView(R.layout.activity_launcher)
         Md3Theme.applyAfterSetContentView(this)
-        predictiveBack = PredictiveBackController(this) { finish() }
+        predictiveBack = PredictiveBackController(this) {
+            if (!isTaskRoot || !moveTaskToBack(false)) finish()
+        }
         predictiveBack.sync()
 
         cachedThemeMode = Md3Theme.getThemeMode(this)

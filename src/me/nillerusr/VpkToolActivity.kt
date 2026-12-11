@@ -49,6 +49,7 @@ class VpkToolActivity : Activity() {
     private var animateSelectionIndicators = false
     private var browserRootPath: String? = null
     private var entryDirectoryPath: String? = null
+    private var canNavigateUp = false
     private lateinit var currentDirectory: File
     private lateinit var pathView: TextView
     private lateinit var statusArea: View
@@ -72,7 +73,7 @@ class VpkToolActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_vpk_tool)
         Md3Theme.applyAfterSetContentView(this)
-        predictiveBack = PredictiveBackController(this, ::navigateBack)
+        predictiveBack = PredictiveBackController(this, ::handlesBackInPlace, ::navigateBack)
         predictiveBack.sync()
 
         pathView = findViewById(R.id.vpk_manager_path)
@@ -139,6 +140,12 @@ class VpkToolActivity : Activity() {
     @Deprecated("Uses the classic Activity back callback")
     override fun onBackPressed() = navigateBack()
 
+    private fun handlesBackInPlace(): Boolean {
+        if (busy || (!directoryPicker && selectionMode)) return true
+        if (!::currentDirectory.isInitialized || currentDirectory.path == entryDirectoryPath) return false
+        return canNavigateUp || pendingFiles.isNotEmpty()
+    }
+
     private fun navigateBack() {
         if (busy) return
         if (!directoryPicker && selectionMode) {
@@ -186,9 +193,11 @@ class VpkToolActivity : Activity() {
         ).orEmpty()
         val parent = currentDirectory.parentFile
         val parentListable = parent != null && parent.isDirectory && parent.listFiles() != null
+        canNavigateUp = parentListable || currentDirectory.path != storageRootPath()
+        predictiveBack.sync()
         if (parentListable) {
             addParentEntry(parent)
-        } else if (currentDirectory.path != storageRootPath()) {
+        } else if (canNavigateUp) {
             // boundary of the private data tree: bounce back to storage root
             addParentEntry(File(LauncherActivity.getDefaultDir()))
         }
@@ -597,6 +606,7 @@ class VpkToolActivity : Activity() {
 
     private fun setBusy(value: Boolean) {
         busy = value
+        predictiveBack.sync()
         statusArea.visibility = if (value) View.VISIBLE else View.GONE
         progress.progress = 0
         updateFooter()
@@ -667,6 +677,11 @@ class VpkToolActivity : Activity() {
         } else {
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        predictiveBack.sync()
     }
 
     override fun onDestroy() {

@@ -66,7 +66,9 @@ class VpkArchiveActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_vpk_archive)
         Md3Theme.applyAfterSetContentView(this)
-        predictiveBack = PredictiveBackController(this, ::navigateBack)
+        predictiveBack = PredictiveBackController(this, {
+            busy || selectionMode || currentPath.isNotEmpty()
+        }, ::navigateBack)
         predictiveBack.sync()
 
         title = findViewById(R.id.vpk_archive_title)
@@ -124,6 +126,7 @@ class VpkArchiveActivity : Activity() {
     }
 
     private fun renderDirectory(restoreY: Int = scroll.scrollY, animate: Boolean = false) {
+        predictiveBack.sync()
         val entries = archiveEntries()
         if (entries.isEmpty() && vpkArchive == null && gmaArchive == null) return
         pathView.text = if (currentPath.isEmpty()) {
@@ -709,6 +712,7 @@ class VpkArchiveActivity : Activity() {
 
     private fun setBusy(value: Boolean) {
         busy = value
+        predictiveBack.sync()
         statusArea.visibility = if (value) View.VISIBLE else View.INVISIBLE
         progress.progress = 0
         extractButton.isEnabled = !value && (vpkArchive != null || gmaArchive != null)
@@ -769,6 +773,11 @@ class VpkArchiveActivity : Activity() {
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
+    override fun onResume() {
+        super.onResume()
+        predictiveBack.sync()
+    }
 
     override fun onDestroy() {
         if (::predictiveBack.isInitialized) predictiveBack.release()
