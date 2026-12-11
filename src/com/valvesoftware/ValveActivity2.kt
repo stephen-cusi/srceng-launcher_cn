@@ -24,6 +24,23 @@ class ValveActivity2 {
         private const val DEFAULT_GAME_DIRECTORY = "garrysmod"
         private const val LEGACY_GAME_DIRECTORY = "hl2sb"
 
+        const val PREF_RENDER_BACKEND = "render_backend"
+        const val RENDER_BACKEND_TOGLES = "togles"
+        const val RENDER_BACKEND_DXVK = "dxvk"
+
+        fun hasDxvkLibraries(context: Context): Boolean {
+            val libraryDirectory = File(context.applicationInfo.nativeLibraryDir)
+            return File(libraryDirectory, "libshaderapidx9_vk.so").isFile &&
+                File(libraryDirectory, "libdxvk_d3d9.so").isFile
+        }
+
+        fun getRenderBackend(preferences: SharedPreferences): String =
+            if (preferences.getString(PREF_RENDER_BACKEND, null) == RENDER_BACKEND_DXVK) {
+                RENDER_BACKEND_DXVK
+            } else {
+                RENDER_BACKEND_TOGLES
+            }
+
         @JvmStatic
         external fun setArgs(args: String)
 
@@ -169,8 +186,11 @@ class ValveActivity2 {
             setenv("LANG", Md3Theme.getRealSystemLocale().toString(), 1)
             setenv("APP_DATA_PATH", applicationInfo.dataDir, 1)
             setenv("APP_LIB_PATH", applicationInfo.nativeLibraryDir, 1)
+            val renderBackend = if (hasDxvkLibraries(context)) getRenderBackend(preferences) else RENDER_BACKEND_TOGLES
+            setenv("SRCENG_RENDER_BACKEND", renderBackend, 1)
             setenv("VALVE_GAME_PATH", engineRoot, 1)
             exportSteamProfile(context, engineRoot, gameDirectory)
+            DxvkSettings.apply(preferences, engineRoot, renderBackend == RENDER_BACKEND_DXVK)
 
             Log.v("SRCAPK", "argv=$arguments")
             setArgs(arguments)

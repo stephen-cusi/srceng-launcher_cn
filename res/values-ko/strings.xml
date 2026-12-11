@@ -157,6 +157,20 @@
 
     <!-- MD3 Game / Resolution section -->
     <string name="md3_section_game">게임</string>
+    <string name="md3_render_backend">렌더링 백엔드</string>
+    <string name="md3_render_backend_desc">변경 사항은 다음 게임 실행 시 적용됩니다.</string>
+    <string name="md3_render_backend_dxvk">DXVK(Vulkan, 실험 기능)</string>
+    <string name="dxvk_environment">DXVK 환경 변수</string>
+    <string name="dxvk_environment_help">한 줄에 DXVK_NAME=value 형식으로 하나씩 입력하세요. 비워 두면 DXVK 기본값을 사용합니다.</string>
+    <string name="dxvk_environment_input">변수 재정의</string>
+    <string name="dxvk_environment_invalid_line">%1$d번째 줄의 변수 이름과 값을 확인하세요. 같은 변수는 한 번만 입력할 수 있습니다.</string>
+    <string name="dxvk_environment_limit">변수는 최대 32개, 전체 입력은 8192자까지 사용할 수 있습니다.</string>
+    <string name="dxvk_environment_clear">비우기</string>
+    <string name="dxvk_use_config">dxvk.conf 사용</string>
+    <string name="dxvk_use_config_desc">선택한 게임 데이터 폴더에 직접 만든 dxvk.conf를 읽습니다. 예: srceng/dxvk.conf.</string>
+    <string name="dxvk_preset_hud_fps">HUD: FPS 및 기기</string>
+    <string name="dxvk_preset_hud_stats">HUD: 성능 통계</string>
+    <string name="dxvk_preset_debug_log">디버그 로그</string>
     <string name="md3_resolution">해상도</string>
     <string name="md3_resolution_desc">게임 화면 해상도. 실행 명령줄에 \'-w &lt;너비&gt; -h &lt;높이&gt;\'를 추가합니다. 「기본값」은 해상도를 전달하지 않고 게임 내 설정을 유지합니다. 「장치 네이티브 해상도 사용」은 실제 디스플레이 해상도를 전달합니다.</string>
     <string name="md3_res_mode_default">기본값(게임 내 설정 사용)</string>

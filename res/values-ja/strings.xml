@@ -157,6 +157,20 @@
 
     <!-- MD3 Game / Resolution section -->
     <string name="md3_section_game">ゲーム</string>
+    <string name="md3_render_backend">描画バックエンド</string>
+    <string name="md3_render_backend_desc">変更は次回のゲーム起動時に適用されます。</string>
+    <string name="md3_render_backend_dxvk">DXVK（Vulkan、実験的）</string>
+    <string name="dxvk_environment">DXVK 環境変数</string>
+    <string name="dxvk_environment_help">1 行につき DXVK_NAME=value を 1 組入力します。空欄の場合は DXVK の既定値を使用します。</string>
+    <string name="dxvk_environment_input">変数の上書き</string>
+    <string name="dxvk_environment_invalid_line">%1$d 行目の変数名と値を確認してください。同じ変数は 1 回だけ指定できます。</string>
+    <string name="dxvk_environment_limit">変数は 32 個まで、合計 8192 文字まで入力できます。</string>
+    <string name="dxvk_environment_clear">クリア</string>
+    <string name="dxvk_use_config">dxvk.conf を使用</string>
+    <string name="dxvk_use_config_desc">選択したゲームデータフォルダーに手動で作成した dxvk.conf を読み込みます。例：srceng/dxvk.conf。</string>
+    <string name="dxvk_preset_hud_fps">HUD：FPS とデバイス</string>
+    <string name="dxvk_preset_hud_stats">HUD：パフォーマンス</string>
+    <string name="dxvk_preset_debug_log">デバッグログ</string>
     <string name="md3_resolution">解像度</string>
     <string name="md3_resolution_desc">ゲーム画面の解像度。起動コマンドラインに \'-w &lt;幅&gt; -h &lt;高さ&gt;\' を追加します。「デフォルト」では解像度を渡さずゲーム内設定を保持します。「デバイスのネイティブ解像度を使用」では物理ディスプレイ解像度を渡します。</string>
     <string name="md3_res_mode_default">デフォルト（ゲーム内設定を使用）</string>

@@ -157,6 +157,20 @@
 
     <!-- MD3 Game / Resolution section -->
     <string name="md3_section_game">遊戲設定</string>
+    <string name="md3_render_backend">渲染後端</string>
+    <string name="md3_render_backend_desc">變更會在下次啟動遊戲時生效。</string>
+    <string name="md3_render_backend_dxvk">DXVK（Vulkan，實驗性）</string>
+    <string name="dxvk_environment">DXVK 環境變數</string>
+    <string name="dxvk_environment_help">每行輸入一組 DXVK_NAME=value。留空時使用 DXVK 預設值。</string>
+    <string name="dxvk_environment_input">變數設定</string>
+    <string name="dxvk_environment_invalid_line">請檢查第 %1$d 行的變數名稱和值。每個變數只能出現一次。</string>
+    <string name="dxvk_environment_limit">最多可輸入 32 個變數，總長度不超過 8192 個字元。</string>
+    <string name="dxvk_environment_clear">清除</string>
+    <string name="dxvk_use_config">使用 dxvk.conf</string>
+    <string name="dxvk_use_config_desc">讀取你在所選遊戲資料目錄中手動建立的 dxvk.conf，例如 srceng/dxvk.conf。</string>
+    <string name="dxvk_preset_hud_fps">HUD：幀率和裝置</string>
+    <string name="dxvk_preset_hud_stats">HUD：效能統計</string>
+    <string name="dxvk_preset_debug_log">偵錯日誌</string>
     <string name="md3_resolution">解析度</string>
     <string name="md3_resolution_desc">遊戲畫面解析度。會自動在啟動參數中追加 \'-w {寬度} -h {高度}\'；「預設」不傳入解析度參數、跟隨遊戲內設定；選擇「使用本機解析度」時傳入設備物理解析度。</string>
     <string name="md3_res_mode_default">預設（跟隨遊戲內設定）</string>

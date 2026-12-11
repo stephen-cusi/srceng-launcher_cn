@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="8dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dxvk_environment_help"/>
+
+        <TextView
+            android:id="@+id/dxvk_environment_names"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="monospace"
+            android:tag="subtitle"
+            android:textDirection="ltr"
+            android:textSize="12sp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/dxvk_environment_field"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/dxvk_environment_input">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:gravity="top|start"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:maxLines="8"
+                android:minLines="3"
+                android:textDirection="ltr"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/dxvk_preset_hud_fps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:tag="tonal"
+            android:text="@string/dxvk_preset_hud_fps"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/dxvk_preset_hud_stats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:tag="tonal"
+            android:text="@string/dxvk_preset_hud_stats"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/dxvk_preset_debug_log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:tag="tonal"
+            android:text="@string/dxvk_preset_debug_log"/>
+    </LinearLayout>
+</ScrollView>

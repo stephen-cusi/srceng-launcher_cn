@@ -3,6 +3,7 @@ package me.nillerusr
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.BitmapFactory
@@ -22,10 +23,13 @@ import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
+import com.valvesoftware.DxvkSettings
+import com.valvesoftware.ValveActivity2
 import com.valvesoftware.source.R
 import java.io.File
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.android.material.textfield.TextInputLayout
 import io.noties.markwon.Markwon
 import me.nillerusr.md3.Md3Theme
 import me.nillerusr.md3.Md3Tokens
@@ -137,6 +141,7 @@ open class SettingsActivity : Activity() {
         buildSeedColors()
         buildUiLangSpinner()
         buildGameLangSpinner()
+        bindRenderBackend()
         buildResolutionPresetSpinner()
         buildUpdateChannelSpinner()
         bindListeners()
@@ -370,6 +375,92 @@ open class SettingsActivity : Activity() {
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show().also { Md3Theme.applyDialog(it) }
+        }
+    }
+
+    private fun bindRenderBackend() {
+        if (!ValveActivity2.hasDxvkLibraries(this)) {
+            optFind<View>(R.id.md3_render_backend_card)?.visibility = View.GONE
+            return
+        }
+        val group = optFind<RadioGroup>(R.id.md3_render_backend_group) ?: return
+        val preferences = getSharedPreferences("mod", 0)
+        val options = optFind<View>(R.id.md3_dxvk_options)
+        val dxvkSelected = ValveActivity2.getRenderBackend(preferences) == ValveActivity2.RENDER_BACKEND_DXVK
+        group.check(if (dxvkSelected) R.id.md3_render_backend_dxvk else R.id.md3_render_backend_togles)
+        options?.visibility = if (dxvkSelected) View.VISIBLE else View.GONE
+        optFind<MaterialSwitch>(R.id.md3_dxvk_use_config)?.apply {
+            isChecked = preferences.getBoolean(DxvkSettings.PREF_USE_CONFIG, false)
+            setOnCheckedChangeListener { _, checked ->
+                preferences.edit().putBoolean(DxvkSettings.PREF_USE_CONFIG, checked).apply()
+            }
+        }
+        optFind<View>(R.id.md3_dxvk_environment)?.setOnClickListener {
+            showDxvkEnvironment(preferences)
+        }
+        group.setOnCheckedChangeListener { _, checkedId ->
+            val backend = when (checkedId) {
+                R.id.md3_render_backend_togles -> ValveActivity2.RENDER_BACKEND_TOGLES
+                R.id.md3_render_backend_dxvk -> ValveActivity2.RENDER_BACKEND_DXVK
+                else -> return@setOnCheckedChangeListener
+            }
+            preferences.edit().putString(ValveActivity2.PREF_RENDER_BACKEND, backend).apply()
+            options?.visibility = if (backend == ValveActivity2.RENDER_BACKEND_DXVK) View.VISIBLE else View.GONE
+        }
+    }
+
+    private fun showDxvkEnvironment(preferences: SharedPreferences) {
+        val view = layoutInflater.inflate(R.layout.dialog_dxvk_environment, null)
+        val field = view.findViewById<TextInputLayout>(R.id.dxvk_environment_field)
+        val input = requireNotNull(field.editText)
+        view.findViewById<TextView>(R.id.dxvk_environment_names).text =
+            DxvkSettings.exampleNames.joinToString(", ")
+        input.setText(DxvkSettings.getEnvironment(preferences))
+
+        fun addPreset(name: String, value: String) {
+            val remaining = input.text?.toString().orEmpty().lineSequence()
+                .filter { it.isNotBlank() && it.substringBefore('=').trim() != name }
+                .toList()
+            input.setText((remaining + "$name=$value").joinToString("\n"))
+            field.error = null
+        }
+
+        view.findViewById<View>(R.id.dxvk_preset_hud_fps).setOnClickListener {
+            addPreset(DxvkSettings.HUD, "fps,devinfo")
+        }
+        view.findViewById<View>(R.id.dxvk_preset_hud_stats).setOnClickListener {
+            addPreset(DxvkSettings.HUD, "fps,devinfo,frametimes,memory")
+        }
+        view.findViewById<View>(R.id.dxvk_preset_debug_log).setOnClickListener {
+            addPreset(DxvkSettings.LOG_LEVEL, "debug")
+        }
+
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.dxvk_environment)
+            .setView(view)
+            .setNeutralButton(R.string.dxvk_environment_clear, null)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
+        Md3Theme.applyDialog(dialog)
+        dialog.getButton(android.content.DialogInterface.BUTTON_NEUTRAL).setOnClickListener {
+            input.text?.clear()
+            field.error = null
+        }
+        dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+            val parsed = DxvkSettings.parseEnvironment(input.text?.toString().orEmpty())
+            val errorLine = parsed.invalidLine
+            field.error = when {
+                parsed.exceedsLimits -> getString(R.string.dxvk_environment_limit)
+                errorLine != null -> getString(R.string.dxvk_environment_invalid_line, errorLine)
+                else -> null
+            }
+            if (field.error == null) {
+                DxvkSettings.saveEnvironment(preferences, parsed.values)
+                dialog.dismiss()
+            } else {
+                input.requestFocus()
+            }
         }
     }
 
