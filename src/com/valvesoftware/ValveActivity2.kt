@@ -1,9 +1,12 @@
 package com.valvesoftware
 
 import android.app.Activity
+import android.app.LocaleManager
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.res.Resources
+import android.os.Build
 import android.util.Log
 import java.io.File
 import java.io.IOException
@@ -27,6 +30,7 @@ class ValveActivity2 {
         const val RENDER_BACKEND_DXVK = "dxvk"
 
         fun hasDxvkLibraries(context: Context): Boolean {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return false
             val libraryDirectory = File(context.applicationInfo.nativeLibraryDir)
             return File(libraryDirectory, "libshaderapidx9_vk.so").isFile &&
                 File(libraryDirectory, "libdxvk_d3d9.so").isFile
@@ -88,13 +92,78 @@ class ValveActivity2 {
             mPref = preferences
             val gamePath = preferences.getString(
                 "gamepath",
-                LauncherActivity.getDefaultDir() + "/srceng"
-            ) ?: LauncherActivity.getDefaultDir() + "/srceng"
-            val gameDirectory = intent.getStringExtra("gamedir").orEmpty().ifEmpty { "hl2sb" }
+                LauncherActivity.defaultGameRoot()
+            ) ?: LauncherActivity.defaultGameRoot()
+            val gameDirectory = intent.getStringExtra("gamedir").orEmpty().ifEmpty { LauncherActivity.DEFAULT_GAME }
 
             val gameinfo = findGameinfo(gamePath)
             if (gameinfo == 0 || !isModGameinfoExists("$gamePath/$gameDirectory")) return 0
             return if (gameinfo == -1) -1 else 1
+        }
+
+        private fun getSystemGameLocale(context: Context): Locale {
+            val locales = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                context.getSystemService(LocaleManager::class.java)?.systemLocales
+            } else {
+                null
+            }
+            val systemLocales = locales?.takeUnless { it.isEmpty }
+                ?: Resources.getSystem().configuration.locales
+            val locale = systemLocales[0]
+            return locale?.takeIf { it.language.isNotEmpty() } ?: Locale.ENGLISH
+        }
+
+        private fun sourceLanguageForLocale(locale: Locale): String = when (locale.language) {
+            "zh" -> when {
+                locale.script == "Hant" -> "tchinese"
+                locale.script == "Hans" -> "schinese"
+                locale.country in setOf("TW", "HK", "MO") -> "tchinese"
+                else -> "schinese"
+            }
+            "bg" -> "bulgarian"
+            "cs" -> "czech"
+            "da" -> "danish"
+            "de" -> "german"
+            "el" -> "greek"
+            "es" -> if (locale.country in setOf(
+                    "419", "AR", "BO", "CL", "CO", "CR", "CU", "DO", "EC", "GT", "HN",
+                    "MX", "NI", "PA", "PE", "PR", "PY", "SV", "US", "UY", "VE"
+                )) "latam" else "spanish"
+            "fi" -> "finnish"
+            "fr" -> "french"
+            "hu" -> "hungarian"
+            "it" -> "italian"
+            "ja" -> "japanese"
+            "ko" -> "korean"
+            "nl" -> "dutch"
+            "nb", "nn", "no" -> "norwegian"
+            "pl" -> "polish"
+            "pt" -> if (locale.country == "BR") "brazilian" else "portuguese"
+            "ro" -> "romanian"
+            "ru" -> "russian"
+            "sv" -> "swedish"
+            "th" -> "thai"
+            "tr" -> "turkish"
+            "uk" -> "ukrainian"
+            else -> "english"
+        }
+
+        private fun withGameLanguage(arguments: String, preference: String, locale: Locale): String {
+            // Split args like LauncherMainAndroid, preserving quoted text as a single token.
+            for (match in Regex("""(?:[^ \t"]|"[^"]*")+""").findAll(arguments)) {
+                val token = match.value.replace("\"", "")
+                if (token.equals("-language", ignoreCase = true)) return arguments
+                if (token.startsWith("-language=", ignoreCase = true)) {
+                    val value = token.substringAfter('=')
+                    if (value.matches(Regex("[A-Za-z_]+"))) {
+                        // Source expects the value in the next command-line token.
+                        return arguments.replaceRange(match.range, "-language $value")
+                    }
+                }
+            }
+            val language = preference.takeIf { it in Md3Theme.GAME_LANG_VALUES && it.isNotEmpty() }
+                ?: sourceLanguageForLocale(locale)
+            return "$arguments -language $language"
         }
 
         private fun configureDxvk(context: Context, gamePath: String) {
@@ -128,9 +197,9 @@ class ValveActivity2 {
             val applicationInfo = context.applicationInfo
             val gamePath = preferences.getString(
                 "gamepath",
-                LauncherActivity.getDefaultDir() + "/srceng"
-            ) ?: LauncherActivity.getDefaultDir() + "/srceng"
-            val gameDirectory = intent.getStringExtra("gamedir").orEmpty().ifEmpty { "hl2sb" }
+                LauncherActivity.defaultGameRoot()
+            ) ?: LauncherActivity.defaultGameRoot()
+            val gameDirectory = intent.getStringExtra("gamedir").orEmpty().ifEmpty { LauncherActivity.DEFAULT_GAME }
             val gameLibraryDirectory = intent.getStringExtra("gamelibdir")
             val customVpk = intent.getStringExtra("vpk")
             var arguments = intent.getStringExtra("argv").orEmpty()
@@ -146,27 +215,23 @@ class ValveActivity2 {
                 arguments += " -nobackgroundlevel"
             }
 
-            val gameLanguage = Md3Theme.getGameLang(context)
-            if (gameLanguage.matches(Regex("[a-z_]+"))) {
-                arguments = arguments
-                    .replace(Regex("(?i)(^|\\s)-language(?:\\s+|=)\\S+"), "$1")
-                    .trim()
-                arguments += " -language $gameLanguage"
-            }
+            val systemLocale = getSystemGameLocale(context)
+            arguments = withGameLanguage(arguments, Md3Theme.getGameLang(context), systemLocale)
 
-            if (preferences.getBoolean(PREF_SKIP_INTRO, false)) {
+            if (preferences.getBoolean(PREF_SKIP_INTRO, true)) {
                 arguments = arguments.replace(Regex("(?i)(^|\\s)-novid(?:\\s|$)"), "$1").trim()
                 arguments += " -novid"
             }
 
-            arguments = arguments
-                .replace(Regex("(?i)(^|\\s)-(?:w|width|h|height)(?:\\s+|=)\\S+"), "$1")
-                .trim()
             val resolution = Md3Theme.getResolvedResolution(context)
             if (resolution.size >= 2) {
                 val width = resolution[0]
                 val height = resolution[1]
                 if (width in 320..8192 && height in 240..8192) {
+                    // Default mode preserves explicit launch arguments or lets SDL pick the display size.
+                    arguments = arguments
+                        .replace(Regex("(?i)(^|\\s)-(?:w|width|h|height)(?:\\s+|=)\\S+"), "$1")
+                        .trim()
                     arguments += " -w $width -h $height"
                 }
             }
@@ -179,16 +244,15 @@ class ValveActivity2 {
             Log.v("SRCAPK", "vpks=$vpks")
 
             setenv("EXTRAS_VPK_PATH", vpks, 1)
-            setenv("LANG", Md3Theme.getRealSystemLocale().toString(), 1)
+            setenv("LANG", systemLocale.toString(), 1)
+            setenv("SRCENG_SYSTEM_LOCALE", systemLocale.toLanguageTag(), 1)
             setenv("APP_DATA_PATH", applicationInfo.dataDir, 1)
             setenv("APP_LIB_PATH", applicationInfo.nativeLibraryDir, 1)
             val renderBackend = if (hasDxvkLibraries(context)) getRenderBackend(preferences) else RENDER_BACKEND_TOGLES
             setenv("SRCENG_RENDER_BACKEND", renderBackend, 1)
-            setenv(
-                "VALVE_GAME_PATH",
-                if (preferences.getBoolean("rodir", false)) LauncherActivity.getAndroidDataDir() else gamePath,
-                1
-            )
+            // LauncherMainAndroid chdirs to the same root checked in preInit.
+            setenv("VALVE_GAME_PATH", gamePath, 1)
+            Log.i("SRCAPK", "Game root=$gamePath, module=$gameDirectory, renderer=$renderBackend")
             if (renderBackend == RENDER_BACKEND_DXVK) configureDxvk(context, gamePath)
 
             Log.v("SRCAPK", "argv=$arguments")

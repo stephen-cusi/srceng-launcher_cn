@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="srceng_app_name">HL2Box</string>
+    <string name="srceng_app_name">Left 4 Dead 2</string>
 
     <string name="srceng_launcher_about">About</string>
     <string name="srceng_launcher_changelog">Changelog</string>
@@ -42,7 +42,7 @@
     <string name="srceng_dir_unreadable">This folder cannot be opened</string>
     <string name="srceng_dir_app_data">App private data</string>
     <string name="addon_manager">Addon manager</string>
-    <string name="addon_manager_desc">Enable or disable plugins from the hl2sb addons folder (folders and .gma archives).</string>
+    <string name="addon_manager_desc">Enable or disable plugins from the left4dead2 addons folder (folders and .gma archives).</string>
     <string name="addon_manager_empty">No addons found in the addons folder.</string>
     <string name="addon_manager_saved">Saved addons_disabled.txt</string>
     <string name="addon_manager_save_failed">Failed to write addons_disabled.txt</string>
@@ -115,7 +115,7 @@
     <string name="md3_predictive_back">Predictive back</string>
     <string name="md3_predictive_back_desc">Preview the destination while swiping back (Android 13+)</string>
     <string name="md3_section_look">Look &amp; feel</string>
-    <string name="md3_title_launcher">HL2Box</string>
+    <string name="md3_title_launcher">Left 4 Dead 2</string>
     <string name="md3_launcher_subtitle">Configure resources and start the game</string>
     <string name="md3_game_config_card">Game configuration</string>
     <string name="md3_paths_card">Paths</string>
@@ -157,8 +157,8 @@
     <string name="md3_ui_lang_de">Deutsch</string>
     <string name="md3_ui_lang_es">Español</string>
     <string name="md3_game_language">In-game language</string>
-    <string name="md3_game_lang_default">Auto (don\'t force)</string>
-    <string name="md3_game_lang_desc">Appends \'-language &lt;code&gt;\' to the game launch options. Available values depend on language packs installed in the game data.</string>
+    <string name="md3_game_lang_default">Auto</string>
+    <string name="md3_game_lang_desc">Auto uses the language saved in the game. On first launch, it uses the device language when a matching translation is available.</string>
     <string name="md3_game_lang_hint_schinese">简体中文 = schinese</string>
 
     <!-- MD3 Game / Resolution section -->

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="srceng_launcher_rewrite_text">モダン化リライトについて\nランチャーの UI とアプリケーションロジックを Kotlin で書き直しました。ビルドシステムは Gradle Wrapper と Android Gradle Plugin に移行し、画面には公式の Material 3 テーマとコンポーネントを使用しています。エンジンの動作を維持するため、SDL とネイティブ互換レイヤーは Java のまま残しています。</string>
-    <string name="srceng_app_name">HL2Box</string>
+    <string name="srceng_app_name">Left 4 Dead 2</string>
 
     <string name="srceng_launcher_about">このポートについて</string>
     <string name="srceng_launcher_changelog">更新履歴</string>
@@ -41,7 +41,7 @@
     <string name="srceng_dir_unreadable">このフォルダーを開けません</string>
     <string name="srceng_dir_app_data">アプリ専用データディレクトリ</string>
     <string name="addon_manager">アドオン管理</string>
-    <string name="addon_manager_desc">hl2sb/addons フォルダーのアドオン（フォルダーと .gma）の有効/無効を切り替えます。</string>
+    <string name="addon_manager_desc">left4dead2/addons フォルダーのアドオン（フォルダーと .gma）の有効/無効を切り替えます。</string>
     <string name="addon_manager_empty">addons フォルダーにアドオンがありません。</string>
     <string name="addon_manager_saved">addons_disabled.txt を保存しました</string>
     <string name="addon_manager_save_failed">addons_disabled.txt の書き込みに失敗しました</string>
@@ -111,7 +111,7 @@
     <string name="md3_back">戻る</string>
     <string name="md3_section_general">一般</string>
     <string name="md3_section_look">外観</string>
-    <string name="md3_title_launcher">HL2Box</string>
+    <string name="md3_title_launcher">Left 4 Dead 2</string>
     <string name="md3_game_config_card">ゲーム設定</string>
     <string name="md3_paths_card">パス</string>
     <string name="md3_section_updates">アップデート</string>
@@ -151,8 +151,8 @@
     <string name="md3_ui_lang_de">Deutsch（ドイツ語）</string>
     <string name="md3_ui_lang_es">Español（スペイン語）</string>
     <string name="md3_game_language">ゲーム内言語</string>
-    <string name="md3_game_lang_default">自動（強制しない）</string>
-    <string name="md3_game_lang_desc">ゲーム起動オプションに \'-language &lt;code&gt;\' を追加します。利用可能な値はゲームデータにインストールされた言語パックに依存します。</string>
+    <string name="md3_game_lang_default">自動</string>
+    <string name="md3_game_lang_desc">自動設定ではゲーム内で保存した言語を使用します。初回起動時は、対応する翻訳があれば端末の言語を使用します。</string>
     <string name="md3_game_lang_hint_schinese">简体中文 = schinese</string>
 
     <!-- MD3 Game / Resolution section -->

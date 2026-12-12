@@ -538,7 +538,8 @@
             android:orientation="vertical"
             android:padding="16dp"
             android:layout_marginBottom="12dp"
-            android:tag="card_outlined">
+            android:tag="card_outlined"
+            android:visibility="gone">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/md3_update_channel" android:textStyle="bold" android:textSize="16sp"/>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/md3_update_channel_desc" android:textSize="12sp" android:layout_marginTop="4dp" android:tag="subtitle"/>
             <com.google.android.material.button.MaterialButton android:id="@+id/md3_update_channel" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="8dp" android:gravity="start|center_vertical" android:maxLines="1" android:ellipsize="end" android:tag="outlined"/>
@@ -621,6 +622,7 @@
 
         <LinearLayout
             android:id="@+id/md3_addon_manager_tool"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"

@@ -1,0 +1,109 @@
+{
+  "buttons": [
+    {
+      "png": "visibility.png",
+      "action": "toggle",
+      "x": 0.055,
+      "y": 0.1,
+      "size": 0.1
+    },
+    {
+      "png": "joystick_base.png",
+      "action": "move",
+      "x": 0.159,
+      "y": 0.708,
+      "size": 0.32
+    },
+    {
+      "png": "attack.png",
+      "action": "primary",
+      "x": 0.893,
+      "y": 0.55,
+      "size": 0.18
+    },
+    {
+      "png": "attack2.png",
+      "action": "secondary",
+      "x": 0.785,
+      "y": 0.63,
+      "size": 0.145
+    },
+    {
+      "png": "use.png",
+      "action": "E",
+      "x": 0.895,
+      "y": 0.343,
+      "size": 0.135
+    },
+    {
+      "png": "jump.png",
+      "action": "SPACE",
+      "x": 0.925,
+      "y": 0.784,
+      "size": 0.14
+    },
+    {
+      "png": "duck.png",
+      "action": "CTRL_LEFT",
+      "x": 0.824,
+      "y": 0.832,
+      "size": 0.13
+    },
+    {
+      "png": "reload.png",
+      "action": "R",
+      "x": 0.716,
+      "y": 0.805,
+      "size": 0.13
+    },
+    {
+      "png": "flashlight.png",
+      "action": "F",
+      "x": 0.773,
+      "y": 0.365,
+      "size": 0.112
+    },
+    {
+      "png": "zoom.png",
+      "action": "Z",
+      "x": 0.687,
+      "y": 0.495,
+      "size": 0.11
+    },
+    {
+      "png": "invprev.png",
+      "action": "1",
+      "x": 0.343,
+      "y": 0.91,
+      "size": 0.11
+    },
+    {
+      "png": "invnext.png",
+      "action": "2",
+      "x": 0.434,
+      "y": 0.91,
+      "size": 0.11
+    },
+    {
+      "png": "speed.png",
+      "action": "SHIFT_LEFT",
+      "x": 0.087,
+      "y": 0.415,
+      "size": 0.115
+    },
+    {
+      "png": "scoreboard.png",
+      "action": "TAB",
+      "x": 0.16,
+      "y": 0.1,
+      "size": 0.11
+    },
+    {
+      "png": "menu.png",
+      "action": "ESCAPE",
+      "x": 0.945,
+      "y": 0.1,
+      "size": 0.11
+    }
+  ]
+}

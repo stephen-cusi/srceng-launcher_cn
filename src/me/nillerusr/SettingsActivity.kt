@@ -179,7 +179,7 @@ open class SettingsActivity : Activity() {
         setCheckedSafe(amoledSwitch, Md3Theme.getAmoledBlack(this))
         setEnabledSafe(amoledSwitch, Md3Theme.resolveDark(this))
         setCheckedSafe(predictiveBackSwitch, getSharedPreferences(PredictiveBackController.PREFS_NAME, 0).getBoolean(PredictiveBackController.PREF_KEY, true))
-        setCheckedSafe(skipIntroSwitch, getSharedPreferences("mod", 0).getBoolean(PREF_SKIP_INTRO, false))
+        setCheckedSafe(skipIntroSwitch, getSharedPreferences("mod", 0).getBoolean(PREF_SKIP_INTRO, true))
         setCheckedSafe(noBackgroundLevelSwitch, getSharedPreferences("mod", 0).getBoolean(PREF_NO_BACKGROUND_LEVEL, true))
         if (Build.VERSION.SDK_INT < 33) setEnabledSafe(predictiveBackSwitch, false)
         if (!dynamicAvailable) {
@@ -595,8 +595,8 @@ open class SettingsActivity : Activity() {
 
     private fun startGameImport() {
         val preferences = getSharedPreferences("mod", 0)
-        val sourcePath = preferences.getString("gamepath", LauncherActivity.getDefaultDir() + "/srceng")
-            ?: LauncherActivity.getDefaultDir() + "/srceng"
+        val sourcePath = preferences.getString("gamepath", LauncherActivity.defaultGameRoot())
+            ?: LauncherActivity.defaultGameRoot()
         val source = File(sourcePath)
         if (!source.isDirectory) {
             try { Toast.makeText(this, getString(R.string.import_game_no_source, sourcePath), Toast.LENGTH_LONG).show() } catch (_: Throwable) {}

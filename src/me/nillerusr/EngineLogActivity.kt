@@ -404,10 +404,10 @@ class EngineLogActivity : Activity() {
     private fun locateLogFile() {
         val prefs = getSharedPreferences("mod", 0)
         var gamePath = prefs.getString("gamepath", "").orEmpty()
-        if (gamePath.isEmpty()) gamePath = LauncherActivity.getDefaultDir() + "/srceng"
+        if (gamePath.isEmpty()) gamePath = LauncherActivity.defaultGameRoot()
         var candidate = File(gamePath, "engine.log")
         if (!candidate.isFile) {
-            val fallback = File(LauncherActivity.getDefaultDir() + "/srceng", "engine.log")
+            val fallback = File(LauncherActivity.defaultGameRoot(), "engine.log")
             if (fallback.isFile) candidate = fallback
         }
         logFile = candidate

@@ -60,9 +60,9 @@ open class AddonManagerActivity : Activity() {
 
     private fun gameDirectory(): File? {
         val preferences = getSharedPreferences("mod", 0)
-        val gamePath = preferences.getString("gamepath", LauncherActivity.getDefaultDir() + "/srceng")
+        val gamePath = preferences.getString("gamepath", LauncherActivity.defaultGameRoot())
             ?: return null
-        return File(File(gamePath, "hl2sb"), "addons")
+        return File(File(gamePath, LauncherActivity.DEFAULT_GAME), "addons")
     }
 
     private fun disabledFile(): File? = addonsDirectory?.parentFile?.let { File(it, "addons_disabled.txt") }
@@ -154,7 +154,7 @@ open class AddonManagerActivity : Activity() {
         try {
             val temporary = File(file.parentFile, file.name + ".tmp")
             val builder = StringBuilder("# addons_disabled.txt - one addon name per line\n")
-            builder.append("# managed by HL2Box launcher; lines starting with '#' or ';' are comments\n")
+            builder.append("# managed by Left 4 Dead 2 launcher; lines starting with '#' or ';' are comments\n")
             for (name in disabledAddons.toSortedSet()) builder.append(name).append('\n')
             temporary.writeText(builder.toString())
             if (file.exists()) file.delete()

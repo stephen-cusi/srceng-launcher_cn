@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="srceng_launcher_rewrite_text">О современной переработке\nИнтерфейс и логика приложения лаунчера переписаны на Kotlin. Система сборки переведена на Gradle Wrapper и Android Gradle Plugin, а интерфейс использует официальные темы и компоненты Material 3. Слой совместимости SDL и нативного кода оставлен на Java для сохранения поведения движка.</string>
-    <string name="srceng_app_name">HL2Box</string>
+    <string name="srceng_app_name">Left 4 Dead 2</string>
 
     <string name="srceng_launcher_about">О порте</string>
     <string name="srceng_launcher_changelog">Список изменений</string>
@@ -41,7 +41,7 @@
     <string name="srceng_dir_unreadable">Не удалось открыть эту папку</string>
     <string name="srceng_dir_app_data">Приватное хранилище приложения</string>
     <string name="addon_manager">Управление аддонами</string>
-    <string name="addon_manager_desc">Включайте и отключайте аддоны из папки hl2sb/addons (папки и .gma-архивы).</string>
+    <string name="addon_manager_desc">Включайте и отключайте аддоны из папки left4dead2/addons (папки и .gma-архивы).</string>
     <string name="addon_manager_empty">В папке addons нет аддонов.</string>
     <string name="addon_manager_saved">Файл addons_disabled.txt сохранён</string>
     <string name="addon_manager_save_failed">Не удалось записать addons_disabled.txt</string>
@@ -111,7 +111,7 @@
     <string name="md3_back">Назад</string>
     <string name="md3_section_general">Основное</string>
     <string name="md3_section_look">Вид</string>
-    <string name="md3_title_launcher">HL2Box</string>
+    <string name="md3_title_launcher">Left 4 Dead 2</string>
     <string name="md3_game_config_card">Конфиг игры</string>
     <string name="md3_paths_card">Пути</string>
     <string name="md3_section_updates">Обновления</string>
@@ -151,8 +151,8 @@
     <string name="md3_ui_lang_de">Deutsch  ·  нем.</string>
     <string name="md3_ui_lang_es">Español  ·  исп.</string>
     <string name="md3_game_language">Язык игры</string>
-    <string name="md3_game_lang_default">Авто (не принудительно)</string>
-    <string name="md3_game_lang_desc">Добавляет параметр \'-language &lt;код&gt;\' в параметры запуска игры. Доступные значения зависят от установленных в игре языковых пакетов.</string>
+    <string name="md3_game_lang_default">Авто</string>
+    <string name="md3_game_lang_desc">В автоматическом режиме используется язык, сохранённый в игре. При первом запуске используется язык устройства, если есть соответствующий перевод.</string>
     <string name="md3_game_lang_hint_schinese">简体中文 = schinese</string>
 
     <!-- MD3 Game / Resolution section -->

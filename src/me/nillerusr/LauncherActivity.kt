@@ -57,6 +57,9 @@ open class LauncherActivity : Activity() {
         var check_updates: android.widget.CheckBox? = null
 
         const val REQUEST_PERMISSIONS = 42
+        const val DEFAULT_GAME = "left4dead2"
+
+        fun defaultGameRoot(): String = File(getDefaultDir(), "l4d2").path
 
         @JvmStatic
         fun getDefaultDir(): String {
@@ -205,7 +208,7 @@ open class LauncherActivity : Activity() {
 
         resources.getString(R.string.last_commit)
         cmdArgs!!.setText(mPref!!.getString("argv", ""))
-        GamePath!!.setText(mPref!!.getString("gamepath", getDefaultDir() + "/srceng"))
+        GamePath!!.setText(mPref!!.getString("gamepath", defaultGameRoot()))
 
         applyPermissions(
             arrayOf(
@@ -246,7 +249,7 @@ open class LauncherActivity : Activity() {
         if (::predictiveBack.isInitialized) predictiveBack.sync()
         // refresh from prefs first: onPause persists this field, a stale text
         // would silently overwrite a gamepath switch made elsewhere (import)
-        try { GamePath?.setText(mPref!!.getString("gamepath", getDefaultDir() + "/srceng")) } catch (_: Throwable) {}
+        try { GamePath?.setText(mPref!!.getString("gamepath", defaultGameRoot())) } catch (_: Throwable) {}
         try {
             val newMode = Md3Theme.getThemeMode(this)
             val newDark = Md3Theme.resolveDark(this)

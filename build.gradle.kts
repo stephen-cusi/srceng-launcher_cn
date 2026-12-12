@@ -16,12 +16,13 @@ android {
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        applicationId = "com.valvesoftware.source"
+        applicationId = "com.valvesoftware.left4dead2"
         minSdk = 29
         ndk { abiFilters += "arm64-v8a" }
         targetSdk = 29
         versionCode = 1170044
         versionName = "1.17.40-dev16"
+        manifestPlaceholders["l4d2Profileable"] = providers.gradleProperty("l4d2Profileable").orElse("false").get()
     }
 
     signingConfigs {
@@ -64,7 +65,7 @@ android {
             kotlin.setSrcDirs(listOf("src"))
             res.setSrcDirs(listOf("res"))
             assets.setSrcDirs(listOf("assets"))
-            jniLibs.setSrcDirs(listOf("lib"))
+            jniLibs.setSrcDirs(listOf(providers.gradleProperty("l4d2JniDir").getOrElse("lib")))
         }
     }
 

@@ -46,5 +46,7 @@ if [ "$MODE" = release ]; then
         printf 'Release certificate fingerprint mismatch\n' >&2
         exit 1
     }
-    cp "$APK" /home/arale/srceng-launcher-release.apk
+    if [ "${L4D2_STAGE_ONLY:-0}" != 1 ]; then
+        cp "$APK" /home/arale/srceng-launcher-release.apk
+    fi
 fi
